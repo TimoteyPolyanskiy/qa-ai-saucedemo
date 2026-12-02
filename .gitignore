@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+reports/
+.playwright-mcp/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
