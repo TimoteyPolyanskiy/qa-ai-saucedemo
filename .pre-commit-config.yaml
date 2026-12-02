@@ -1,0 +1,20 @@
+# Same guardrails as the Claude Code hooks, but for every commit (human or agent).
+# Install once: uv run pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        types: [python]
+      - id: block-secrets
+        name: block hard-coded secrets
+        entry: python3 .claude/hooks/block_secrets.py --files
+        language: system
+        types: [text]
+      - id: no-sleep-in-ui
+        name: no time.sleep in UI code
+        entry: python3 .claude/hooks/lint_and_check.py --files
+        language: system
+        files: ^(tests/ui|tests/bdd|pages)/.*\.py$
