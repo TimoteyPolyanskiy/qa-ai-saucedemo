@@ -1,0 +1,56 @@
+name: QA pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    env:
+      HEADLESS: "1"
+      REQRES_API_KEY: reqres-free-v1   # public free-tier key, not a secret
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Guardrails (same checks as Claude Code hooks)
+        run: |
+          uv run ruff check .
+          python3 .claude/hooks/block_secrets.py --files $(git ls-files)
+          python3 .claude/hooks/lint_and_check.py --files $(git ls-files 'pages/*.py' 'tests/ui/*.py' 'tests/bdd/*.py')
+
+      - name: Hook self-test (blocked secret must exit 2)
+        run: |
+          set +e
+          fake="sk-test-$(printf 'a%.0s' $(seq 16))"   # built at runtime so the repo has no key-like literal
+          printf '{"tool_name":"Write","tool_input":{"file_path":"tests/api/x.py","content":"API_KEY = \\"%s\\""}}' "$fake" \
+            | python3 .claude/hooks/block_secrets.py
+          test $? -eq 2
+
+      - name: pytest (UI headless + API)
+        run: uv run pytest
+
+      - name: behave (BDD)
+        if: always()
+        run: uv run behave
+
+      - name: Allure report
+        if: always()
+        run: npx -y allure-commandline@2.46.1 generate reports/allure-results -o reports/allure-report --clean
+
+      - name: Upload Allure results and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure
+          path: |
+            reports/allure-results
+            reports/allure-report
