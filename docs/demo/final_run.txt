@@ -52,7 +52,7 @@ tests/api/test_users_api.py::test_delete_user PASSED                     [ 95%]
 tests/api/test_users_api.py::test_user_not_found[13] PASSED              [ 97%]
 tests/api/test_users_api.py::test_user_not_found[2300] PASSED            [100%]
 
-=================== 42 passed, 1 xfailed in 89.38s (0:01:29) ===================
+=================== 42 passed, 1 xfailed in 68.05s (0:01:08) ===================
 exit code: 0
 
 $ uv run behave
@@ -106,5 +106,5 @@ Feature: Login to Swag Labs # tests/bdd/login.feature:2
 1 feature passed, 0 failed, 0 skipped
 3 scenarios passed, 0 failed, 0 skipped
 11 steps passed, 0 failed, 0 skipped
-Took 0min 1.641s
+Took 0min 2.857s
 exit code: 0

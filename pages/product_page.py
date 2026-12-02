@@ -5,12 +5,15 @@ from pages.base_page import BasePage
 
 
 class ProductPage(BasePage):
-    NAME = (By.CSS_SELECTOR, "[data-test='inventory-item-name']")
-    DESCRIPTION = (By.CSS_SELECTOR, "[data-test='inventory-item-desc']")
-    PRICE = (By.CSS_SELECTOR, "[data-test='inventory-item-price']")
-    ADD_BUTTON = (By.CSS_SELECTOR, "[data-test='add-to-cart']")
-    REMOVE_BUTTON = (By.CSS_SELECTOR, "[data-test='remove']")
-    BACK_BUTTON = (By.CSS_SELECTOR, "[data-test='back-to-products']")
+    # Only the details page has this container; scoping to it avoids matching catalogue cards
+    # that are still in the DOM right after navigation (StaleElementReferenceException in CI).
+    CONTAINER = "#inventory_item_container"
+    NAME = (By.CSS_SELECTOR, f"{CONTAINER} [data-test='inventory-item-name']")
+    DESCRIPTION = (By.CSS_SELECTOR, f"{CONTAINER} [data-test='inventory-item-desc']")
+    PRICE = (By.CSS_SELECTOR, f"{CONTAINER} [data-test='inventory-item-price']")
+    ADD_BUTTON = (By.CSS_SELECTOR, f"{CONTAINER} [data-test='add-to-cart']")
+    REMOVE_BUTTON = (By.CSS_SELECTOR, f"{CONTAINER} [data-test='remove']")
+    BACK_BUTTON = (By.CSS_SELECTOR, "[data-test='back-to-products']")  # in the header, outside CONTAINER
     CART_BADGE = (By.CSS_SELECTOR, "[data-test='shopping-cart-badge']")
 
     @allure.step("Дочекатися відкриття сторінки товару")

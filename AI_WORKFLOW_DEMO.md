@@ -261,7 +261,7 @@ tools: 25 ['browser_close', 'browser_resize', 'browser_console_messages', …]
 
 ```text
 $ uv run pytest
-=================== 42 passed, 1 xfailed in 89.38s (0:01:29) ===================
+=================== 42 passed, 1 xfailed in 68.05s (0:01:08) ===================
 $ uv run behave
 1 feature passed, 0 failed, 0 skipped
 3 scenarios passed, 0 failed, 0 skipped
@@ -271,6 +271,32 @@ $ uv run behave
 Allure (pytest + behave в одному звіті): 46 тест-кейсів, 45 passed + 1 skipped (це xfail відомого дефекту), 0 failed.
 
 ![Allure overview](docs/demo/allure_overview.png)
+
+## 6. CI (GitHub Actions) і нестабільний згенерований тест
+
+Перший прогін CI ([`docs/demo/ci_run1_failed.log`](docs/demo/ci_run1_failed.log)) пройшов кроки
+«Guardrails» і «Hook self-test» (хук повернув exit 2 на фейковий ключ), але pytest дав
+`1 failed, 41 passed, 1 xfailed`:
+
+```text
+FAILED tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[backpack]
+  - selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference …
+pages/product_page.py:22: in get_name
+pages/base_page.py:34: in get_text
+```
+
+Тріаж за скілом failure-triage (вручну, бо ліміт викликів Claude вичерпано): **дефект автотесту**, а не
+продукту. Локатор `ProductPage.NAME` (`[data-test='inventory-item-name']`) збігається і з картками
+каталогу, які ще лишаються в DOM одразу після переходу. Swag Labs їх перемальовує, і знайдений елемент стає stale.
+Перевірка DOM показала, що контейнер `#inventory_item_container` є лише на сторінці деталей.
+Виправлення (як у скілі locator-healing):
+- локатори `ProductPage` прив'язано до `#inventory_item_container`; «Back to products» лишився без прив'язки,
+  бо він у шапці;
+- `BasePage.get_text` перечитує елемент, якщо його перемалювали (`StaleElementReferenceException` у `ignored_exceptions`);
+- `.python-version` = 3.13 (у CI uv спершу взяв Python 3.15).
+
+Після виправлення локально: `15 passed` для `test_product_details.py` і повний прогін, наведений вище.
+Результат повторного CI — на вкладці Actions репозиторію.
 
 ## Обмеження (чесно)
 

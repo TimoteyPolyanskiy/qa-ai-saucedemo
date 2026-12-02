@@ -1,0 +1,251 @@
+test	pytest (UI headless + API)	﻿2026-12-02T04:30:42.5777768Z ##[group]Run uv run pytest
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5777928Z ^[[36;1muv run pytest^[[0m
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5806146Z shell: /usr/bin/bash -e {0}
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5806285Z env:
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5806395Z   HEADLESS: 1
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5806515Z   REQRES_API_KEY: reqres-free-v1
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5806681Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test	pytest (UI headless + API)	2026-12-02T04:30:42.5806851Z ##[endgroup]
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4108122Z ============================= test session starts ==============================
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4108856Z platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/work/qa-ai-saucedemo/qa-ai-saucedemo/.venv/bin/python
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4109383Z cachedir: reports/.pytest_cache
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4109655Z rootdir: /home/runner/work/qa-ai-saucedemo/qa-ai-saucedemo
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4109982Z configfile: pytest.ini
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4110208Z testpaths: tests/ui, tests/api
+test	pytest (UI headless + API)	2026-12-02T04:30:43.4110474Z plugins: platformdirs-4.14.9, allure-pytest-2.16.2
+test	pytest (UI headless + API)	2026-12-02T04:30:43.5724267Z collecting ... collected 43 items
+test	pytest (UI headless + API)	2026-12-02T04:30:43.5724505Z 
+test	pytest (UI headless + API)	2026-12-02T04:30:53.2852305Z tests/ui/test_buying_process.py::test_buying_process PASSED              [  2%]
+test	pytest (UI headless + API)	2026-12-02T04:30:54.5646359Z tests/ui/test_cart.py::test_cart_badge_count PASSED                      [  4%]
+test	pytest (UI headless + API)	2026-12-02T04:30:55.4213122Z tests/ui/test_cart.py::test_remove_items_from_cart PASSED                [  6%]
+test	pytest (UI headless + API)	2026-12-02T04:30:57.0473646Z tests/ui/test_checkout.py::test_buy_several_items PASSED                 [  9%]
+test	pytest (UI headless + API)	2026-12-02T04:30:58.5712608Z tests/ui/test_checkout.py::test_order_total_arithmetic PASSED            [ 11%]
+test	pytest (UI headless + API)	2026-12-02T04:30:59.5350220Z tests/ui/test_checkout.py::test_checkout_form_validation[first_name-Error: First Name is required] PASSED [ 13%]
+test	pytest (UI headless + API)	2026-12-02T04:31:01.9712477Z tests/ui/test_checkout.py::test_checkout_form_validation[last_name-Error: Last Name is required] PASSED [ 16%]
+test	pytest (UI headless + API)	2026-12-02T04:31:03.4372320Z tests/ui/test_checkout.py::test_checkout_form_validation[postal_code-Error: Postal Code is required] PASSED [ 18%]
+test	pytest (UI headless + API)	2026-12-02T04:31:04.1358077Z tests/ui/test_login.py::test_login_rejected[locked_out_user] PASSED      [ 20%]
+test	pytest (UI headless + API)	2026-12-02T04:31:04.8142860Z tests/ui/test_login.py::test_login_rejected[wrong_password] PASSED       [ 23%]
+test	pytest (UI headless + API)	2026-12-02T04:31:05.5666208Z tests/ui/test_login.py::test_login_rejected[unknown_user] PASSED         [ 25%]
+test	pytest (UI headless + API)	2026-12-02T04:31:06.2645370Z tests/ui/test_login.py::test_login_rejected[username_uppercase] PASSED   [ 27%]
+test	pytest (UI headless + API)	2026-12-02T04:31:06.9372730Z tests/ui/test_login.py::test_login_rejected[empty_username] PASSED       [ 30%]
+test	pytest (UI headless + API)	2026-12-02T04:31:07.6203908Z tests/ui/test_login.py::test_login_rejected[both_empty] PASSED           [ 32%]
+test	pytest (UI headless + API)	2026-12-02T04:31:08.2892895Z tests/ui/test_login.py::test_login_rejected[empty_password] PASSED       [ 34%]
+test	pytest (UI headless + API)	2026-12-02T04:31:09.5522405Z tests/ui/test_login.py::test_logout PASSED                               [ 37%]
+test	pytest (UI headless + API)	2026-12-02T04:31:20.5010807Z tests/ui/test_problem_user.py::test_problem_user_can_fill_shipping_form XFAIL [ 39%]
+test	pytest (UI headless + API)	2026-12-02T04:31:21.3265211Z tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[backpack] FAILED [ 41%]
+test	pytest (UI headless + API)	2026-12-02T04:31:22.5743871Z tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[bike_light] PASSED [ 44%]
+test	pytest (UI headless + API)	2026-12-02T04:31:23.3335553Z tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[bolt_tshirt] PASSED [ 46%]
+test	pytest (UI headless + API)	2026-12-02T04:31:24.0735776Z tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[fleece_jacket] PASSED [ 48%]
+test	pytest (UI headless + API)	2026-12-02T04:31:24.8240492Z tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[onesie] PASSED [ 51%]
+test	pytest (UI headless + API)	2026-12-02T04:31:26.1101514Z tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[backpack] PASSED [ 53%]
+test	pytest (UI headless + API)	2026-12-02T04:31:26.8937677Z tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[bike_light] PASSED [ 55%]
+test	pytest (UI headless + API)	2026-12-02T04:31:27.6901623Z tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[bolt_tshirt] PASSED [ 58%]
+test	pytest (UI headless + API)	2026-12-02T04:31:28.5739291Z tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[fleece_jacket] PASSED [ 60%]
+test	pytest (UI headless + API)	2026-12-02T04:31:29.3566690Z tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[onesie] PASSED [ 62%]
+test	pytest (UI headless + API)	2026-12-02T04:31:30.1700139Z tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[backpack] PASSED [ 65%]
+test	pytest (UI headless + API)	2026-12-02T04:31:30.9523765Z tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[bike_light] PASSED [ 67%]
+test	pytest (UI headless + API)	2026-12-02T04:31:31.7328490Z tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[bolt_tshirt] PASSED [ 69%]
+test	pytest (UI headless + API)	2026-12-02T04:31:32.9970094Z tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[fleece_jacket] PASSED [ 72%]
+test	pytest (UI headless + API)	2026-12-02T04:31:33.7697184Z tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[onesie] PASSED [ 74%]
+test	pytest (UI headless + API)	2026-12-02T04:31:34.5791584Z tests/ui/test_sorting.py::test_sorting[name_a_z] PASSED                  [ 76%]
+test	pytest (UI headless + API)	2026-12-02T04:31:35.8869912Z tests/ui/test_sorting.py::test_sorting[name_z_a] PASSED                  [ 79%]
+test	pytest (UI headless + API)	2026-12-02T04:31:37.1711583Z tests/ui/test_sorting.py::test_sorting[price_low_high] PASSED            [ 81%]
+test	pytest (UI headless + API)	2026-12-02T04:31:37.9952575Z tests/ui/test_sorting.py::test_sorting[price_high_low] PASSED            [ 83%]
+test	pytest (UI headless + API)	2026-12-02T04:31:38.3183110Z tests/api/test_users_api.py::test_get_users_page PASSED                  [ 86%]
+test	pytest (UI headless + API)	2026-12-02T04:31:38.5220954Z tests/api/test_users_api.py::test_create_user PASSED                     [ 88%]
+test	pytest (UI headless + API)	2026-12-02T04:31:38.7233321Z tests/api/test_users_api.py::test_update_user[PUT] PASSED                [ 90%]
+test	pytest (UI headless + API)	2026-12-02T04:31:38.8328832Z tests/api/test_users_api.py::test_update_user[PATCH] PASSED              [ 93%]
+test	pytest (UI headless + API)	2026-12-02T04:31:38.9421079Z tests/api/test_users_api.py::test_delete_user PASSED                     [ 95%]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.1546516Z tests/api/test_users_api.py::test_user_not_found[13] PASSED              [ 97%]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3930024Z tests/api/test_users_api.py::test_user_not_found[2300] PASSED            [100%]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3930350Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3930467Z =================================== FAILURES ===================================
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3930828Z ________ TestProductDetails.test_details_match_catalogue_card[backpack] ________
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3931096Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3931651Z self = <tests.ui.test_product_details.TestProductDetails object at 0x7fed31235bd0>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3932129Z driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="136de9aadc6a5e3f635f66fb767e43f3")>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3932534Z product = 'Sauce Labs Backpack'
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3932670Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3933169Z     @allure.title("Сторінка товару {product} показує ті самі дані, що й картка каталогу")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3933538Z     @allure.severity(allure.severity_level.CRITICAL)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3933839Z     def test_details_match_catalogue_card(self, driver, product):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3934134Z         inventory = login_as_standard_user(driver)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3934426Z         card_description = inventory.get_item_description(product)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3934732Z         card_price = inventory.get_item_price(product)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3934978Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3935153Z         inventory.open_product(product)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3935395Z         details = ProductPage(driver)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3935641Z         details.wait_until_opened()
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3935848Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3936092Z         assert "inventory-item.html?id=" in details.current_url
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3936393Z >       assert details.get_name() == product
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3936634Z                ^^^^^^^^^^^^^^^^^^
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3936772Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3936868Z tests/ui/test_product_details.py:28: 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3937601Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3937887Z pages/product_page.py:22: in get_name
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3938113Z     return self.get_text(self.NAME)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3938331Z            ^^^^^^^^^^^^^^^^^^^^^^^^
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3938539Z pages/base_page.py:34: in get_text
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3938756Z     return self.find(locator).text
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3938962Z            ^^^^^^^^^^^^^^^^^^^^^^^
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3939216Z .venv/lib/python3.15/site-packages/selenium/webdriver/remote/webelement.py:108: in text
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3939490Z     return self._execute(Command.GET_ELEMENT_TEXT)["value"]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3939702Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3939938Z .venv/lib/python3.15/site-packages/selenium/webdriver/remote/webelement.py:532: in _execute
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3940189Z     return self._parent.execute(command, params)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3940362Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3940587Z .venv/lib/python3.15/site-packages/selenium/webdriver/remote/webdriver.py:569: in execute
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3940834Z     self.error_handler.check_response(response)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3941016Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3941143Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3941280Z self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7fed30f4d910>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3941859Z response = {'status': 404, 'value': '{"value":{"error":"stale element reference","message":"stale element reference: stale elemen...\\n#20 0x560934168812 \\u003Cunknown>\\n#21 0x7f977b29cb64 \\u003Cunknown>\\n#22 0x7f977b329e8c \\u003Cunknown>\\n"}}'}
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3942303Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3942401Z     def check_response(self, response: dict[str, Any]) -> None:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3942640Z         """Check that a JSON response from the WebDriver does not have an error.
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3942836Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3942935Z         Args:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943107Z             response: The JSON response from the WebDriver server as a dictionary
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943308Z                 object.
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943423Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943522Z         Raises:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943686Z             WebDriverException: If the response contains an error message.
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943875Z         """
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3943997Z         status = response.get("status", None)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3944171Z         if not status or status == ErrorCode.SUCCESS:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3944441Z             return
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3944556Z         value = None
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3944687Z         message = response.get("message", "")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3944852Z         screen: str = response.get("screen", "")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945010Z         stacktrace = None
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945146Z         if isinstance(status, int):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945306Z             value_json = response.get("value", None)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945484Z             if value_json and isinstance(value_json, str):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945648Z                 try:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945775Z                     value = json.loads(value_json)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3945937Z                     if isinstance(value, dict):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3946094Z                         if len(value) == 1:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3946251Z                             value = value["value"]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3946415Z                         status = value.get("error", None)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3946645Z                         if not status:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3946852Z                             status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3947231Z                             message = value.get("value") or value.get("message")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3947443Z                             if not isinstance(message, str):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3947611Z                                 value = message
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3947923Z                                 message = message.get("message") if isinstance(message, dict) else None
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948141Z                         else:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948290Z                             message = value.get("message", None)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948458Z                 except ValueError:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948601Z                     pass
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948718Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948842Z         exception_class: type[WebDriverException]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3948999Z         e = ErrorCode()
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3949179Z         error_codes = [item for item in dir(e) if not item.startswith("__")]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3949380Z         for error_code in error_codes:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3949698Z             error_info = getattr(ErrorCode, error_code)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3949990Z             if isinstance(error_info, list) and status in error_info:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3950383Z                 exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3950740Z                 break
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3950914Z         else:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951103Z             exception_class = WebDriverException
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951320Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951424Z         if not value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951551Z             value = response.get("value")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951705Z         if isinstance(value, str):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951851Z             raise exception_class(value)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3951999Z         if isinstance(value, dict):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3952156Z             if message == "" and "message" in value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3952320Z                 message = value["message"]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3952462Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3952582Z             screen = None  # type: ignore[assignment]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3952742Z             if "screen" in value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3952883Z                 screen = value["screen"]
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953017Z     
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953126Z             stacktrace = None
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953297Z             st_value = value.get("stackTrace") or value.get("stacktrace")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953482Z             if st_value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953614Z                 if isinstance(st_value, str):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953778Z                     stacktrace = st_value.split("\n")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3953930Z                 else:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3954048Z                     stacktrace = []
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3954181Z                     try:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3954310Z                         for frame in st_value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3954605Z                             line = frame.get("lineNumber", "")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3954792Z                             file = frame.get("fileName", "<anonymous>")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3954961Z                             if line:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3955109Z                                 file = f"{file}:{line}"
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3955286Z                             meth = frame.get("methodName", "<anonymous>")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3955473Z                             if "className" in frame:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3955645Z                                 meth = f"{frame['className']}.{meth}"
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3955815Z                             msg = "    at %s (%s)"
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3955975Z                             msg = msg % (meth, file)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3956136Z                             stacktrace.append(msg)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3956295Z                     except TypeError:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3956437Z                         pass
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3956604Z         if exception_class == UnexpectedAlertPresentException:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3956789Z             alert_text = None
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3956926Z             if isinstance(value, dict):
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3957243Z                 if "data" in value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3957398Z                     alert_text = value["data"].get("text")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3957563Z                 elif "alert" in value:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3957819Z                     alert_text = value["alert"].get("text")
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3958026Z             raise exception_class(message, screen, stacktrace, alert_text)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3958246Z >       raise exception_class(message, screen, stacktrace)
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3958611Z E       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3959232Z E         (Session info: chrome=158.0.8127.36); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3959924Z E       Stacktrace:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3960153Z E       #0 0x560934169f7a <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3960365Z E       #1 0x56093395d935 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3960578Z E       #2 0x5609339625c6 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3960791Z E       #3 0x560933964d9a <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3961004Z E       #4 0x560933964e63 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3961217Z E       #5 0x56093399b300 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3961424Z E       #6 0x5609339965e3 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3961632Z E       #7 0x560933996589 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3961839Z E       #8 0x5609339dbae3 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962044Z E       #9 0x5609339db3f1 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962220Z E       #10 0x560933995c27 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962359Z E       #11 0x560933994f3e <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962500Z E       #12 0x560933995a11 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962635Z E       #13 0x56093412b92c <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962774Z E       #14 0x56093412a16b <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3962908Z E       #15 0x560934114e15 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963043Z E       #16 0x56093412ad9a <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963180Z E       #17 0x5609340fd2d9 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963316Z E       #18 0x560934153648 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963447Z E       #19 0x5609341537e5 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963583Z E       #20 0x560934168812 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963716Z E       #21 0x7f977b29cb64 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963849Z E       #22 0x7f977b329e8c <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3963938Z 
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3964137Z .venv/lib/python3.15/site-packages/selenium/webdriver/remote/errorhandler.py:234: StaleElementReferenceException
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3964455Z =========================== short test summary info ============================
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3965031Z FAILED tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[backpack] - selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3965956Z   (Session info: chrome=158.0.8127.36); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3966350Z Stacktrace:
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3966469Z #0 0x560934169f7a <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3966601Z #1 0x56093395d935 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3966727Z #2 0x5609339625c6 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3966850Z #3 0x560933964d9a <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3966972Z #4 0x560933964e63 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3967249Z #5 0x56093399b300 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3967372Z #6 0x5609339965e3 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3967496Z #7 0x560933996589 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3967618Z #8 0x5609339dbae3 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3967739Z #9 0x5609339db3f1 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3967869Z #10 0x560933995c27 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968005Z #11 0x560933994f3e <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968131Z #12 0x560933995a11 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968258Z #13 0x56093412b92c <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968381Z #14 0x56093412a16b <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968504Z #15 0x560934114e15 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968628Z #16 0x56093412ad9a <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968751Z #17 0x5609340fd2d9 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3968964Z #18 0x560934153648 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3969086Z #19 0x5609341537e5 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3969209Z #20 0x560934168812 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3969332Z #21 0x7f977b29cb64 <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3969457Z #22 0x7f977b329e8c <unknown>
+test	pytest (UI headless + API)	2026-12-02T04:31:39.3969625Z =================== 1 failed, 41 passed, 1 xfailed in 55.98s ===================
+test	pytest (UI headless + API)	2026-12-02T04:31:39.4371195Z ##[error]Process completed with exit code 1.

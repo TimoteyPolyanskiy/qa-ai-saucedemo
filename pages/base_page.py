@@ -1,5 +1,5 @@
 """Base class with Selenium wrappers shared by all page objects."""
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -9,7 +9,8 @@ from utils.config import TIMEOUT
 class BasePage:
     def __init__(self, driver, timeout=TIMEOUT):
         self.driver = driver
-        self.wait = WebDriverWait(driver, timeout)
+        # React may re-render an element between locating and reading it: retry instead of failing.
+        self.wait = WebDriverWait(driver, timeout, ignored_exceptions=(StaleElementReferenceException,))
 
     def open_url(self, url):
         self.driver.get(url)
@@ -31,7 +32,12 @@ class BasePage:
         element.send_keys(text)
 
     def get_text(self, locator):
-        return self.find(locator).text
+        """Visible text of the element; re-locates it if the DOM was re-rendered meanwhile."""
+        return self.wait.until(lambda driver: self._visible_text(locator))
+
+    def _visible_text(self, locator):
+        element = EC.visibility_of_element_located(locator)(self.driver)
+        return element.text if element else False
 
     def is_displayed(self, locator):
         """True if the element becomes visible within the timeout."""
