@@ -24,13 +24,13 @@ status=0
 if [ -n "$tests" ]; then
   echo "run_affected_tests: pytest $(echo $tests)" | tee -a "$log"
   # shellcheck disable=SC2086
-  uv run --quiet pytest -q -p no:cacheprovider $tests >>"$log" 2>&1 || status=1
+  uv run --quiet pytest -q $tests >>"$log" 2>&1 || status=1
 fi
 if [ -n "$bdd" ]; then
   echo "run_affected_tests: behave --dry-run tests/bdd" | tee -a "$log"
-  uv run --quiet behave --dry-run --format progress --outfile /dev/null --no-summary tests/bdd >>"$log" 2>&1 || status=1
+  uv run --quiet behave --dry-run tests/bdd >>"$log" 2>&1 || status=1
   if [ "$status" -eq 0 ]; then
-    uv run --quiet behave --format progress --outfile /dev/stdout tests/bdd >>"$log" 2>&1 || status=1
+    uv run --quiet behave tests/bdd >>"$log" 2>&1 || status=1
   fi
 fi
 

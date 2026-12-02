@@ -1,0 +1,29 @@
+$ cat tests/ui/test_leak.py
+import time
+
+API_KEY = "sk-test-xxxxxxxxxxxxxxxxxxxx"
+
+
+def test_leak():
+    time.sleep(1)
+    assert API_KEY
+
+$ git commit -m "Add test_leak"
+[WARNING] Unstaged files detected.
+[INFO] Stashing unstaged files to /home/tim/.cache/pre-commit/patch1796185129-1290084.
+ruff check...............................................................Passed
+block hard-coded secrets.................................................Failed
+- hook id: block-secrets
+- exit code: 1
+
+tests/ui/test_leak.py: line 3: hard-coded credential: API_KEY = "sk-test-xxxxxxxxxxxxxxxxxxxx"
+tests/ui/test_leak.py: line 3: OpenAI/Anthropic-style key: API_KEY = "sk-test-xxxxxxxxxxxxxxxxxxxx"
+
+no time.sleep in UI code.................................................Failed
+- hook id: no-sleep-in-ui
+- exit code: 1
+
+tests/ui/test_leak.py:7: time.sleep is forbidden in UI code -> use WebDriverWait (BasePage.find/click/wait_for_url): time.sleep(1)
+
+[INFO] Restored changes from /home/tim/.cache/pre-commit/patch1796185129-1290084.
+--- git commit exit code: 1
