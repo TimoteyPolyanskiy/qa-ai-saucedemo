@@ -1,0 +1,2 @@
+standard_user: field values after typing = ['Taras', 'Shevchenko', '79000']; url = https://www.saucedemo.com/checkout-step-two.html; error = '-'
+problem_user: field values after typing = ['o', '', '79000']; url = https://www.saucedemo.com/checkout-step-one.html; error = 'Error: Last Name is required'

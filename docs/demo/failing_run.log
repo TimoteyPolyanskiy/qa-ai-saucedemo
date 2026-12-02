@@ -1,0 +1,92 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python
+cachedir: reports/.pytest_cache
+rootdir: /home/tim/uni/sem_1/software_testing/projects/project3/qa-ai-project
+configfile: pytest.ini
+plugins: allure-pytest-2.16.2, platformdirs-4.14.9
+collecting ... collected 1 item
+
+tests/ui/test_problem_user.py::test_problem_user_can_fill_shipping_form FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_problem_user_can_fill_shipping_form ___________________
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="8ae4b68da03f69b37803b26193d4c4fa")>
+
+    @allure.feature("Оформлення замовлення")
+    @allure.title("problem_user може заповнити форму доставки і перейти до підсумку")
+    def test_problem_user_can_fill_shipping_form(driver):
+        LoginPage(driver).open().login("problem_user", PASSWORD)
+        inventory = InventoryPage(driver)
+        assert inventory.is_opened()
+        inventory.add_to_cart(BACKPACK)
+        inventory.open_cart()
+        CartPage(driver).click_checkout()
+        checkout = CheckoutPage(driver)
+        checkout.fill_shipping_info("Taras", "Shevchenko", "79000")
+        checkout.click_continue()
+>       assert checkout.get_summary_item_names() == [BACKPACK]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/ui/test_problem_user.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages/checkout_page.py:49: in get_summary_item_names
+    self.wait_for_url("/checkout-step-two.html")
+pages/base_page.py:49: in wait_for_url
+    self.wait.until(EC.url_contains(part))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="8ae4b68da03f69b37803b26193d4c4fa")>
+method = <function url_contains.<locals>._predicate at 0x7f9974b832e0>
+message = ''
+
+    def until(self, method: Callable[[D], Literal[False] | T], message: str = "") -> T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Args:
+            method: A callable object that takes a WebDriver instance as an
+                argument.
+            message: Optional message for TimeoutException.
+    
+        Returns:
+            The result of the last call to `method`.
+    
+        Raises:
+            TimeoutException: If 'method' does not return a truthy value within
+                the WebDriverWait object's timeout.
+    
+        Example:
+            >>> from selenium.webdriver.common.by import By
+            >>> from selenium.webdriver.support.wait import WebDriverWait
+            >>> from selenium.webdriver.support import expected_conditions as EC
+            >>>
+            >>> # Wait until an element is visible on the page
+            >>> wait = WebDriverWait(driver, 10)
+            >>> element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+            >>> print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message:
+
+.venv/lib/python3.13/site-packages/selenium/webdriver/support/wait.py:121: TimeoutException
+=========================== short test summary info ============================
+FAILED tests/ui/test_problem_user.py::test_problem_user_can_fill_shipping_form
+============================== 1 failed in 11.89s ==============================

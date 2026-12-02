@@ -26,6 +26,8 @@ show_skipped = false
 [tool.ruff]
 line-length = 110
 target-version = "py313"
+extend-exclude = ["docs/demo"]  # saved demo scripts are kept exactly as they were run
+force-exclude = true
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "PT"]
