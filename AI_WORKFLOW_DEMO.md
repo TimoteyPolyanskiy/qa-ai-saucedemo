@@ -296,7 +296,8 @@ pages/base_page.py:34: in get_text
 - `.python-version` = 3.13 (у CI uv спершу взяв Python 3.15).
 
 Після виправлення локально: `15 passed` для `test_product_details.py` і повний прогін, наведений вище.
-Результат повторного CI — на вкладці Actions репозиторію.
+Повторний CI: **success**, `42 passed, 1 xfailed in 53.24s`, behave 3/3, артефакт `allure` —
+https://github.com/TimoteyPolyanskiy/qa-ai-saucedemo/actions/runs/46811082772
 
 ## Обмеження (чесно)
 
