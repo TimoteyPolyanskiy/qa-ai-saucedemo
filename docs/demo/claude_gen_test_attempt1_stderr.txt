@@ -1,0 +1,2 @@
+Ignoring 7 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/tim/uni/sem_1/software_testing/projects/project3/qa-ai-project"].hasTrustDialogAccepted: true in /home/tim/.claude.json.
+claude exit code: 0
