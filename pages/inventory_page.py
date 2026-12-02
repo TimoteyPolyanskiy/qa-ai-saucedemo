@@ -23,6 +23,15 @@ class InventoryPage(BasePage):
     ITEM_BUTTON = ("//div[@data-test='inventory-item']"
                    "[.//div[@data-test='inventory-item-name' and text()='{}']]//button")
 
+    # Parts of the product card with the given name.
+    ITEM_NAME_LINK = "//div[@data-test='inventory-item-name' and text()='{}']"
+    ITEM_DESC = ("//div[@data-test='inventory-item']"
+                 "[.//div[@data-test='inventory-item-name' and text()='{}']]"
+                 "//div[@data-test='inventory-item-desc']")
+    ITEM_PRICE = ("//div[@data-test='inventory-item']"
+                  "[.//div[@data-test='inventory-item-name' and text()='{}']]"
+                  "//div[@data-test='inventory-item-price']")
+
     @allure.step("Перевірити, що відкрито каталог товарів")
     def is_opened(self):
         self.wait_for_url("/inventory.html")
@@ -43,6 +52,18 @@ class InventoryPage(BasePage):
     @allure.step("Перевірити, що значок кошика зник")
     def is_cart_badge_hidden(self):
         return self.is_absent(self.CART_BADGE)
+
+    @allure.step("Користувач відкриває сторінку товару {name}")
+    def open_product(self, name):
+        self.click((By.XPATH, self.ITEM_NAME_LINK.format(name)))
+
+    @allure.step("Отримати опис товару {name} з картки каталогу")
+    def get_item_description(self, name):
+        return self.get_text((By.XPATH, self.ITEM_DESC.format(name)))
+
+    @allure.step("Отримати ціну товару {name} з картки каталогу")
+    def get_item_price(self, name):
+        return self.get_text((By.XPATH, self.ITEM_PRICE.format(name)))
 
     @allure.step("Користувач переходить до кошика")
     def open_cart(self):
