@@ -25,7 +25,13 @@ jobs:
         run: |
           uv run ruff check .
           python3 .claude/hooks/block_secrets.py --files $(git ls-files)
-          python3 .claude/hooks/lint_and_check.py --files $(git ls-files 'pages/*.py' 'tests/ui/*.py' 'tests/bdd/*.py')
+          python3 .claude/hooks/check_standards.py --files $(git ls-files 'pages/*.py' 'tests/*.py')
+
+      - name: Test plan cache is in sync with docs/test_plan.docx
+        run: uv run python tools/qa_cases.py get | tee /dev/stderr | grep -q "source: cache"
+
+      - name: MCP server handshake (allure-ci)
+        run: uv run python tools/mcp_handshake.py
 
       - name: Hook self-test (blocked secret must exit 2)
         run: |

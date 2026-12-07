@@ -10,6 +10,15 @@
         "--executable-path", "${CHROMIUM_PATH:-/usr/bin/chromium}",
         "--isolated"
       ]
+    },
+    "allure-ci": {
+      "command": "uv",
+      "args": ["run", "--quiet", "python", "mcp_servers/allure_ci_server.py"],
+      "env": {
+        "JENKINS_URL": "${JENKINS_URL:-}",
+        "JENKINS_USER": "${JENKINS_USER:-}",
+        "JENKINS_TOKEN": "${JENKINS_TOKEN:-}"
+      }
     }
   }
 }
