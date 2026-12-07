@@ -22,7 +22,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import qa_cases  # noqa: E402
 
 PROMPT_RE = re.compile(r"^\s*/(analyze-case|automate-case)\b\s*(\S*)", re.I)
-BASH_RE = re.compile(r"qa_cases\.py\s+validate\s+(TC-\d+)", re.I)
+# Only a real invocation (start of the command or after ; & |), not the text inside a heredoc or string.
+BASH_RE = re.compile(
+    r"(?:^|[;&|]\s*)(?:uv run (?:--\S+ )*)?python3? \S*qa_cases\.py\s+validate\s+(TC-\d+)", re.I)
 REVIEWS = ROOT / ".qa" / "reviews"
 MARKERS = ROOT / "reports" / ".pre_hook"
 LOGIN_STEPS = [f"{a} -> {e}" for a, e in [
