@@ -230,6 +230,11 @@ $ uv run behave
 Allure: 47 тест-кейсів, 46 passed + 1 skipped (xfail відомого дефекту `problem_user`), 0 failed — скриншот
 [`docs/demo/allure_overview.png`](docs/demo/allure_overview.png) (розділ 5).
 
+CI (GitHub Actions) на коміті `4b52dc4`: **success**. Пройшли всі кроки, зокрема «Test plan cache is in sync»
+(`source: cache`), «MCP server handshake (allure-ci)», pytest `43 passed, 1 xfailed in 67.46s` і behave 3/3:
+https://github.com/TimoteyPolyanskiy/qa-ai-saucedemo/actions/runs/47901121750. Попередній запуск 47900998116 впав
+ще до старту jobs через помилку у YAML: `: ` усередині `run:` без блокового скаляра. Її виправлено комітом `4b52dc4`.
+
 ### 0.9 Обмеження ревізії 2
 
 - Playwright MCP у демо-сесіях був вимкнений локально (`.claude/settings.local.json`). Тому локатор `cancel` агент
