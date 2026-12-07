@@ -13,9 +13,9 @@ paths:
    match by text or ancestor (e.g. "button inside the card with name X"). Never absolute XPath (`/html/body/...`),
    never index-based (`(//div)[3]`), never generated class names (`.css-1x2y3z`). Use the `locator-healing`
    skill to fix brittle ones.
-3. **No `time.sleep()`** anywhere (blocked by the PostToolUse hook). Wait with `WebDriverWait` + expected
+3. **No `time.sleep()`** anywhere (blocked by the PostToolUse hook `check_standards.py`). Wait with `WebDriverWait` + expected
    conditions through `BasePage.find / click / wait_for_url / is_absent`.
-4. Page methods that perform user actions or read state are decorated with `@allure.step("...")` (Ukrainian).
+4. Page methods that perform user actions or read state are decorated with `@allure.step("...")` (English, see code-standards.md).
 5. Tests get the browser only from the `driver` fixture (`conftest.py`); each test logs in itself
    (`tests/ui/flows.py`) — no dependency on another test's state or order.
 6. Each test ends with explicit asserts on visible results (text, URL, count, price). Cover negative

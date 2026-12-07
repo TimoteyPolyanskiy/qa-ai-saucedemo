@@ -9,10 +9,10 @@ paths:
 ---
 # Reporting, logging, pytest fixtures and Allure
 
-1. **Allure steps:** every Page Object action/getter has `@allure.step("Ukrainian description {param}")`.
+1. **Allure steps:** every Page Object action/getter has `@allure.step("English description {param}")`.
    Multi-step blocks in tests or API client use `with allure.step(...)`. Do not put passwords in step text.
 2. **Test metadata:** `@allure.feature` (area), `@allure.story` (scenario group), `@allure.title`
-   (human-readable, may use parametrize placeholders), `@allure.severity` for UI tests.
+   (human-readable English, may use parametrize placeholders), `@allure.severity` for UI tests.
 3. **Test names:** `test_<what>_<expected>` in English, e.g. `test_checkout_requires_postal_code`.
    Parametrize ids are short snake_case (`ids=["empty_username", ...]`).
 4. **Logging:** use `logging.getLogger(__name__)`; `INFO` for requests/actions, `WARNING` for retries or

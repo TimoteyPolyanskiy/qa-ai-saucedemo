@@ -12,6 +12,8 @@ from pathlib import Path
 
 # Public demo values that are allowed on purpose (published by saucedemo / ReqRes).
 ALLOWED_VALUES = {"secret_sauce", "reqres-free-v1", "wrong_password", "wrong_pass"}
+# References to environment variables are not secrets: "${JENKINS_TOKEN}", "${JENKINS_TOKEN:-}".
+ENV_REFERENCE = re.compile(r"\$\{[A-Z_][A-Z0-9_]*(:-[^}]*)?\}")
 
 SECRET_PATTERNS = [
     ("hard-coded credential",
@@ -45,7 +47,7 @@ def find_secrets(text):
             if not match:
                 continue
             value = match.group(match.lastindex) if name == "hard-coded credential" else match.group(0)
-            if value in ALLOWED_VALUES:
+            if value in ALLOWED_VALUES or ENV_REFERENCE.fullmatch(value):
                 continue
             problems.append(f"line {lineno}: {name}: {line.strip()[:100]}")
     return problems

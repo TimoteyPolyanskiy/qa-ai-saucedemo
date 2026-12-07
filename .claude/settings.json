@@ -5,10 +5,13 @@
       "Bash(uv run pytest:*)",
       "Bash(uv run behave:*)",
       "Bash(uv run ruff:*)",
+      "Bash(uv run python tools/qa_cases.py:*)",
+      "Bash(uv run python tools/build_test_plan.py:*)",
       "Bash(git diff:*)",
       "Bash(git status:*)",
       "Bash(git log:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "mcp__allure-ci"
     ],
     "deny": [
       "Read(./.env)",
@@ -17,11 +20,24 @@
     ]
   },
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "uv run --quiet --project \"$CLAUDE_PROJECT_DIR\" python \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check_test_plan.py", "timeout": 60 }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit|Bash",
         "hooks": [
           { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block_secrets.py", "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "Bash|Skill",
+        "hooks": [
+          { "type": "command", "command": "uv run --quiet --project \"$CLAUDE_PROJECT_DIR\" python \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check_test_plan.py", "timeout": 60 }
         ]
       }
     ],
@@ -29,7 +45,7 @@
       {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/lint_and_check.py", "timeout": 60 }
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check_standards.py", "timeout": 60 }
         ]
       }
     ],
