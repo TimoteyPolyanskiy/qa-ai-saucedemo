@@ -1,6 +1,8 @@
 import allure
 import pytest
 
+from pages.cart_page import CartPage
+from pages.inventory_page import InventoryPage
 from tests.ui.flows import open_checkout_form, open_checkout_overview
 from utils.config import BACKPACK, BIKE_LIGHT, BOLT_TSHIRT
 from utils.data_generator import random_customer
@@ -33,6 +35,22 @@ def test_order_total_arithmetic(driver):
     total = checkout.get_total()
     assert item_total == pytest.approx(sum(prices))
     assert total == pytest.approx(item_total + tax)
+
+
+@allure.feature("Checkout")
+@allure.story("Order overview")
+@allure.title("Cancel on the order overview keeps the cart")
+@allure.severity(allure.severity_level.NORMAL)
+def test_cancel_on_overview_keeps_cart(driver):
+    """TC-15: Cancel on the checkout overview keeps the cart."""
+    checkout = open_checkout_overview(driver, [BACKPACK])
+    checkout.click_cancel()
+
+    inventory = InventoryPage(driver)
+    assert inventory.is_opened()
+    assert inventory.get_cart_count() == 1
+    inventory.open_cart()
+    assert CartPage(driver).get_item_names() == [BACKPACK]
 
 
 @allure.feature("Checkout")

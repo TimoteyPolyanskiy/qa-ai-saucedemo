@@ -10,6 +10,7 @@ class CheckoutPage(BasePage):
     POSTAL_CODE_INPUT = (By.ID, "postal-code")
     CONTINUE_BUTTON = (By.ID, "continue")
     FINISH_BUTTON = (By.ID, "finish")
+    CANCEL_BUTTON = (By.ID, "cancel")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
     SUMMARY_ITEM_NAMES = (By.CSS_SELECTOR, "[data-test='inventory-item-name']")
     SUMMARY_ITEM_PRICES = (By.CSS_SELECTOR, "[data-test='inventory-item-price']")
@@ -67,6 +68,10 @@ class CheckoutPage(BasePage):
 
     def _get_amount(self, locator):
         return float(self.get_text(locator).split("$")[1])
+
+    @allure.step('Click "Cancel"')
+    def click_cancel(self):
+        self.click(self.CANCEL_BUTTON)
 
     @allure.step('Click "Finish"')
     def click_finish(self):
