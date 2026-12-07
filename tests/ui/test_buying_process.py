@@ -7,11 +7,12 @@ from utils.config import BACKPACK
 from utils.data_generator import random_customer
 
 
-@allure.feature("Оформлення замовлення")
-@allure.story("Наскрізна покупка товару")
-@allure.title("Покупка «Sauce Labs Backpack» від входу до підтвердження")
+@allure.feature("Checkout")
+@allure.story("End-to-end purchase")
+@allure.title("Buy Sauce Labs Backpack from login to confirmation")
 @allure.severity(allure.severity_level.CRITICAL)
 def test_buying_process(driver):
+    """TC-13: User buys one product from login to confirmation."""
     customer = random_customer()
 
     inventory = login_as_standard_user(driver)

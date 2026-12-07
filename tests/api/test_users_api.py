@@ -5,9 +5,9 @@ import pytest
 from utils.data_generator import random_string
 
 
-@allure.feature("API: користувачі")
-@allure.story("Список користувачів")
-@allure.title("GET /users?page=2 повертає сторінку користувачів")
+@allure.feature("API: users")
+@allure.story("List users")
+@allure.title("GET /users?page=2 returns a page of users")
 def test_get_users_page(api):
     response = api.get("/users", params={"page": 2})
     assert response.status_code == 200
@@ -17,9 +17,9 @@ def test_get_users_page(api):
     assert all("email" in user for user in body["data"])
 
 
-@allure.feature("API: користувачі")
-@allure.story("Створення користувача")
-@allure.title("POST /users створює користувача з унікальними даними")
+@allure.feature("API: users")
+@allure.story("Create user")
+@allure.title("POST /users creates a user with unique data")
 def test_create_user(api):
     payload = {"name": f"qa-{random_string()}", "job": "tester"}
     response = api.post("/users", json=payload)
@@ -31,9 +31,9 @@ def test_create_user(api):
     assert "createdAt" in body
 
 
-@allure.feature("API: користувачі")
-@allure.story("Оновлення користувача")
-@allure.title("{method} /users/2 оновлює поле job")
+@allure.feature("API: users")
+@allure.story("Update user")
+@allure.title("{method} /users/2 updates the job field")
 @pytest.mark.parametrize("method", ["PUT", "PATCH"])
 def test_update_user(api, method):
     job = f"job-{random_string()}"
@@ -44,18 +44,18 @@ def test_update_user(api, method):
     assert "updatedAt" in body
 
 
-@allure.feature("API: користувачі")
-@allure.story("Видалення користувача")
-@allure.title("DELETE /users/2 повертає 204 без тіла")
+@allure.feature("API: users")
+@allure.story("Delete user")
+@allure.title("DELETE /users/2 returns 204 with no body")
 def test_delete_user(api):
     response = api.delete("/users/2")
     assert response.status_code == 204
     assert response.text == ""
 
 
-@allure.feature("API: користувачі")
-@allure.story("Негативні сценарії")
-@allure.title("GET /users/{user_id} неіснуючого користувача повертає 404")
+@allure.feature("API: users")
+@allure.story("Negative cases")
+@allure.title("GET /users/{user_id} of an unknown user returns 404")
 @pytest.mark.parametrize("user_id", [13, 2300])
 def test_user_not_found(api, user_id):
     response = api.get(f"/users/{user_id}")

@@ -11,19 +11,19 @@ class CartPage(BasePage):
     REMOVE_BUTTON = ("//div[@data-test='inventory-item']"
                      "[.//div[@data-test='inventory-item-name' and text()='{}']]//button")
 
-    @allure.step("Отримати список товарів у кошику")
+    @allure.step("Get the product names in the cart")
     def get_item_names(self):
         self.wait_for_url("/cart.html")
         return [item.text for item in self.find_all(self.ITEM_NAMES)]
 
-    @allure.step("Користувач видаляє з кошика товар {name}")
+    @allure.step("Remove {name} from the cart")
     def remove_item(self, name):
         self.click((By.XPATH, self.REMOVE_BUTTON.format(name)))
 
-    @allure.step("Перевірити, що кошик порожній")
+    @allure.step("Check that the cart is empty")
     def is_empty(self):
         return self.is_absent(self.ITEM_NAMES)
 
-    @allure.step("Користувач натискає кнопку «Checkout»")
+    @allure.step('Click "Checkout"')
     def click_checkout(self):
         self.click(self.CHECKOUT_BUTTON)

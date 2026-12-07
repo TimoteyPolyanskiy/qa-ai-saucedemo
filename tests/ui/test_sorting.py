@@ -5,17 +5,13 @@ from pages.inventory_page import InventoryPage
 from tests.ui.flows import login_as_standard_user
 
 
-def _is_sorted_by_name(names, descending):
-    return names == sorted(names, reverse=descending)
+def _is_sorted(values, descending):
+    return values == sorted(values, reverse=descending)
 
 
-def _is_sorted_by_price(prices, descending):
-    return prices == sorted(prices, reverse=descending)
-
-
-@allure.feature("Каталог товарів")
-@allure.story("Сортування")
-@allure.title("Сортування: {option}")
+@allure.feature("Product catalogue")
+@allure.story("Sorting")
+@allure.title("Sorting: {option}")
 @allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize(("option", "by_price", "descending"), [
     (InventoryPage.SORT_NAME_ASC, False, False),
@@ -24,6 +20,7 @@ def _is_sorted_by_price(prices, descending):
     (InventoryPage.SORT_PRICE_DESC, True, True),
 ], ids=["name_a_z", "name_z_a", "price_low_high", "price_high_low"])
 def test_sorting(driver, option, by_price, descending):
+    """TC-04: Catalogue sort options reorder the products."""
     inventory = login_as_standard_user(driver)
     default_names = inventory.get_item_names()
     assert len(default_names) == 6
@@ -31,7 +28,7 @@ def test_sorting(driver, option, by_price, descending):
     inventory.sort_by(option)
     assert inventory.get_selected_sort() == option
     if by_price:
-        assert _is_sorted_by_price(inventory.get_item_prices(), descending)
+        assert _is_sorted(inventory.get_item_prices(), descending)
     else:
-        assert _is_sorted_by_name(inventory.get_item_names(), descending)
+        assert _is_sorted(inventory.get_item_names(), descending)
     assert sorted(inventory.get_item_names()) == sorted(default_names)

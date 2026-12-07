@@ -16,46 +16,46 @@ class ProductPage(BasePage):
     BACK_BUTTON = (By.CSS_SELECTOR, "[data-test='back-to-products']")  # in the header, outside CONTAINER
     CART_BADGE = (By.CSS_SELECTOR, "[data-test='shopping-cart-badge']")
 
-    @allure.step("Дочекатися відкриття сторінки товару")
+    @allure.step("Wait until the product details page is open")
     def wait_until_opened(self):
         self.wait_for_url("inventory-item.html?id=")
 
-    @allure.step("Отримати назву товару на сторінці деталей")
+    @allure.step("Get the product name on the details page")
     def get_name(self):
         return self.get_text(self.NAME)
 
-    @allure.step("Отримати опис товару на сторінці деталей")
+    @allure.step("Get the product description on the details page")
     def get_description(self):
         return self.get_text(self.DESCRIPTION)
 
-    @allure.step("Отримати ціну товару на сторінці деталей")
+    @allure.step("Get the product price on the details page")
     def get_price(self):
         return self.get_text(self.PRICE)
 
-    @allure.step("Користувач натискає «Add to cart» на сторінці товару")
+    @allure.step('Click "Add to cart" on the details page')
     def add_to_cart(self):
         self.click(self.ADD_BUTTON)
 
-    @allure.step("Користувач натискає «Remove» на сторінці товару")
+    @allure.step('Click "Remove" on the details page')
     def remove_from_cart(self):
         self.click(self.REMOVE_BUTTON)
 
-    @allure.step("Перевірити, що показано кнопку «Remove»")
+    @allure.step('Check that the "Remove" button is shown')
     def is_remove_button_shown(self):
         return self.is_displayed(self.REMOVE_BUTTON)
 
-    @allure.step("Перевірити, що показано кнопку «Add to cart»")
+    @allure.step('Check that the "Add to cart" button is shown')
     def is_add_button_shown(self):
         return self.is_displayed(self.ADD_BUTTON)
 
-    @allure.step("Отримати кількість товарів на значку кошика")
+    @allure.step("Get the cart badge count")
     def get_cart_count(self):
         return int(self.get_text(self.CART_BADGE))
 
-    @allure.step("Перевірити, що значок кошика зник")
+    @allure.step("Check that the cart badge is hidden")
     def is_cart_badge_hidden(self):
         return self.is_absent(self.CART_BADGE)
 
-    @allure.step("Користувач натискає «Back to products»")
+    @allure.step('Click "Back to products"')
     def back_to_products(self):
         self.click(self.BACK_BUTTON)

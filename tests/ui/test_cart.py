@@ -5,11 +5,12 @@ from tests.ui.flows import login_as_standard_user
 from utils.config import BACKPACK, BIKE_LIGHT, BOLT_TSHIRT
 
 
-@allure.feature("Кошик")
-@allure.story("Лічильник товарів")
-@allure.title("Значок кошика показує кількість доданих товарів")
+@allure.feature("Cart")
+@allure.story("Cart badge")
+@allure.title("Cart badge shows the number of products in the cart")
 @allure.severity(allure.severity_level.NORMAL)
 def test_cart_badge_count(driver):
+    """TC-05: Cart badge shows the number of products in the cart."""
     inventory = login_as_standard_user(driver)
     for count, product in enumerate([BACKPACK, BIKE_LIGHT, BOLT_TSHIRT], start=1):
         inventory.add_to_cart(product)
@@ -18,11 +19,12 @@ def test_cart_badge_count(driver):
     assert inventory.get_cart_count() == 2
 
 
-@allure.feature("Кошик")
-@allure.story("Видалення товару")
-@allure.title("Видалення товарів з кошика")
+@allure.feature("Cart")
+@allure.story("Remove products")
+@allure.title("Products can be removed on the cart page")
 @allure.severity(allure.severity_level.NORMAL)
 def test_remove_items_from_cart(driver):
+    """TC-06: Products can be removed on the cart page."""
     inventory = login_as_standard_user(driver)
     inventory.add_to_cart(BACKPACK)
     inventory.add_to_cart(BIKE_LIGHT)

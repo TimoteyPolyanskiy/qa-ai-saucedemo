@@ -32,63 +32,63 @@ class InventoryPage(BasePage):
                   "[.//div[@data-test='inventory-item-name' and text()='{}']]"
                   "//div[@data-test='inventory-item-price']")
 
-    @allure.step("Перевірити, що відкрито каталог товарів")
+    @allure.step("Check that the product catalogue is open")
     def is_opened(self):
         self.wait_for_url("/inventory.html")
         return self.get_text(self.TITLE) == "Products"
 
-    @allure.step("Користувач додає до кошика товар {name}")
+    @allure.step("Add {name} to the cart")
     def add_to_cart(self, name):
         self.click((By.XPATH, self.ITEM_BUTTON.format(name)))
 
-    @allure.step("Користувач прибирає з кошика товар {name} на сторінці каталогу")
+    @allure.step("Remove {name} from the cart on the catalogue page")
     def remove_from_cart(self, name):
         self.click((By.XPATH, self.ITEM_BUTTON.format(name)))
 
-    @allure.step("Отримати кількість товарів на значку кошика")
+    @allure.step("Get the cart badge count")
     def get_cart_count(self):
         return int(self.get_text(self.CART_BADGE))
 
-    @allure.step("Перевірити, що значок кошика зник")
+    @allure.step("Check that the cart badge is hidden")
     def is_cart_badge_hidden(self):
         return self.is_absent(self.CART_BADGE)
 
-    @allure.step("Користувач відкриває сторінку товару {name}")
+    @allure.step("Open the details page of {name}")
     def open_product(self, name):
         self.click((By.XPATH, self.ITEM_NAME_LINK.format(name)))
 
-    @allure.step("Отримати опис товару {name} з картки каталогу")
+    @allure.step("Get the catalogue card description of {name}")
     def get_item_description(self, name):
         return self.get_text((By.XPATH, self.ITEM_DESC.format(name)))
 
-    @allure.step("Отримати ціну товару {name} з картки каталогу")
+    @allure.step("Get the catalogue card price of {name}")
     def get_item_price(self, name):
         return self.get_text((By.XPATH, self.ITEM_PRICE.format(name)))
 
-    @allure.step("Користувач переходить до кошика")
+    @allure.step("Open the cart")
     def open_cart(self):
         self.click(self.CART_LINK)
 
-    @allure.step("Користувач сортує товари: {option}")
+    @allure.step("Sort the products: {option}")
     def sort_by(self, option):
         Select(self.find(self.SORT_SELECT)).select_by_visible_text(option)
 
-    @allure.step("Отримати вибраний варіант сортування")
+    @allure.step("Get the selected sort option")
     def get_selected_sort(self):
         return Select(self.find(self.SORT_SELECT)).first_selected_option.text
 
-    @allure.step("Отримати назви товарів у каталозі")
+    @allure.step("Get the product names in the catalogue")
     def get_item_names(self):
         return [item.text for item in self.find_all(self.ITEM_NAMES)]
 
-    @allure.step("Отримати ціни товарів у каталозі")
+    @allure.step("Get the product prices in the catalogue")
     def get_item_prices(self):
         return [float(item.text.lstrip("$")) for item in self.find_all(self.ITEM_PRICES)]
 
-    @allure.step("Користувач відкриває бічне меню")
+    @allure.step("Open the side menu")
     def open_menu(self):
         self.click(self.MENU_BUTTON)
 
-    @allure.step("Користувач натискає «Logout»")
+    @allure.step('Click "Logout"')
     def click_logout(self):
         self.click(self.LOGOUT_LINK)
