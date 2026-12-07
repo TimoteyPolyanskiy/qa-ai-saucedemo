@@ -1,0 +1,7 @@
+# Project vocabulary for the typo check in tools/qa_cases.py (one word per line).
+# Add only real domain terms, never misspellings.
+dropdown
+xfail
+saucedemo
+checkout
+onesie

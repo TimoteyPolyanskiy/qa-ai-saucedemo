@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "TC-01",
+    "title": "User logs in with valid credentials",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists.",
+    "test_data": "Username \"standard_user\", password \"secret_sauce\".",
+    "automation": "Automated",
+    "test": "tests/bdd/login.feature",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Click the Username field",
+        "expected": "The Username field gets the input focus"
+      },
+      {
+        "n": 3,
+        "action": "Type \"standard_user\"",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 4,
+        "action": "Click the Password field",
+        "expected": "The Password field gets the input focus"
+      },
+      {
+        "n": 5,
+        "action": "Type \"secret_sauce\"",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 6,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 7,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 8,
+        "action": "Count the products in the catalogue",
+        "expected": "Six products are shown"
+      },
+      {
+        "n": 9,
+        "action": "Check the cart icon in the header",
+        "expected": "The cart icon is shown without a number badge"
+      },
+      {
+        "n": 10,
+        "action": "Check the sort dropdown",
+        "expected": "The option \"Name (A to Z)\" is selected"
+      },
+      {
+        "n": 11,
+        "action": "Check the header",
+        "expected": "The side menu button is shown in the top left corner"
+      }
+    ]
+  },
+  {
+    "id": "TC-02",
+    "title": "Login is rejected for invalid credentials",
+    "priority": "High",
+    "preconditions": "A new browser session; the login page is reachable.",
+    "test_data": "Seven variants: locked out user, wrong password, unknown user, upper case username, empty username, empty username and password, empty password.",
+    "automation": "Automated",
+    "test": "tests/ui/test_login.py::test_login_rejected",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter the username from the test data in the Username field",
+        "expected": "The field shows the entered value"
+      },
+      {
+        "n": 3,
+        "action": "Enter the password from the test data in the Password field",
+        "expected": "The field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The login is not performed"
+      },
+      {
+        "n": 5,
+        "action": "Read the error message above the button",
+        "expected": "The error text matches the variant from the test data"
+      },
+      {
+        "n": 6,
+        "action": "Check the Username field",
+        "expected": "The entered username is kept in the field"
+      },
+      {
+        "n": 7,
+        "action": "Check the address bar",
+        "expected": "The browser stays on https://www.saucedemo.com/"
+      },
+      {
+        "n": 8,
+        "action": "Click the close icon of the error message",
+        "expected": "The error message disappears"
+      },
+      {
+        "n": 9,
+        "action": "Check the error area",
+        "expected": "No error message is shown"
+      },
+      {
+        "n": 10,
+        "action": "Check the \"Login\" button",
+        "expected": "The \"Login\" button is still shown"
+      },
+      {
+        "n": 11,
+        "action": "Check the page content",
+        "expected": "The product catalogue is not shown"
+      }
+    ]
+  },
+  {
+    "id": "TC-03",
+    "title": "User logs out through the side menu",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Username \"standard_user\", password \"secret_sauce\".",
+    "automation": "Automated",
+    "test": "tests/ui/test_login.py::test_logout",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click the menu button in the top left corner",
+        "expected": "The side menu opens with the \"Logout\" link"
+      },
+      {
+        "n": 7,
+        "action": "Click the \"Logout\" link",
+        "expected": "The login page is shown"
+      },
+      {
+        "n": 8,
+        "action": "Check the address bar",
+        "expected": "The URL is https://www.saucedemo.com/"
+      },
+      {
+        "n": 9,
+        "action": "Check the Username field",
+        "expected": "The Username field is empty"
+      },
+      {
+        "n": 10,
+        "action": "Check the Password field",
+        "expected": "The Password field is empty"
+      },
+      {
+        "n": 11,
+        "action": "Open https://www.saucedemo.com/inventory.html in the address bar",
+        "expected": "The login page shows \"Epic sadface: You can only access '/inventory.html' when you are logged in.\""
+      }
+    ]
+  },
+  {
+    "id": "TC-04",
+    "title": "Catalogue sort options reorder the products",
+    "priority": "Medium",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Four options: \"Name (A to Z)\", \"Name (Z to A)\", \"Price (low to high)\", \"Price (high to low)\".",
+    "automation": "Automated",
+    "test": "tests/ui/test_sorting.py::test_sorting",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Check the sort dropdown",
+        "expected": "The option \"Name (A to Z)\" is selected by default"
+      },
+      {
+        "n": 7,
+        "action": "Note the list of product names",
+        "expected": "Six product names are shown"
+      },
+      {
+        "n": 8,
+        "action": "Select the sort option from the test data",
+        "expected": "The dropdown shows the selected option"
+      },
+      {
+        "n": 9,
+        "action": "Read the product names for a name option",
+        "expected": "The names are in alphabetical or reverse order"
+      },
+      {
+        "n": 10,
+        "action": "Read the product prices for a price option",
+        "expected": "The prices are in ascending or descending order"
+      },
+      {
+        "n": 11,
+        "action": "Compare the product names with the list from step 7",
+        "expected": "The same six products are shown, only the order changed"
+      }
+    ]
+  },
+  {
+    "id": "TC-05",
+    "title": "Cart badge shows the number of products in the cart",
+    "priority": "Medium",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Bolt T-Shirt.",
+    "automation": "Automated",
+    "test": "tests/ui/test_cart.py::test_cart_badge_count",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Check the cart icon",
+        "expected": "The cart icon has no number badge"
+      },
+      {
+        "n": 7,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The badge shows 1, the button shows \"Remove\""
+      },
+      {
+        "n": 8,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bike Light card",
+        "expected": "The badge shows 2"
+      },
+      {
+        "n": 9,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bolt T-Shirt card",
+        "expected": "The badge shows 3"
+      },
+      {
+        "n": 10,
+        "action": "Click \"Remove\" on the Sauce Labs Bike Light card",
+        "expected": "The badge shows 2"
+      },
+      {
+        "n": 11,
+        "action": "Check the button on the Sauce Labs Bike Light card",
+        "expected": "The button shows \"Add to cart\" again"
+      }
+    ]
+  },
+  {
+    "id": "TC-06",
+    "title": "Products can be removed on the cart page",
+    "priority": "Medium",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Sauce Labs Backpack, Sauce Labs Bike Light.",
+    "automation": "Automated",
+    "test": "tests/ui/test_cart.py::test_remove_items_from_cart",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bike Light card",
+        "expected": "The cart badge shows 2"
+      },
+      {
+        "n": 8,
+        "action": "Click the cart icon",
+        "expected": "The cart page /cart.html is shown"
+      },
+      {
+        "n": 9,
+        "action": "Check the cart rows",
+        "expected": "Sauce Labs Backpack and Sauce Labs Bike Light are listed in this order"
+      },
+      {
+        "n": 10,
+        "action": "Click \"Remove\" in the Sauce Labs Backpack row",
+        "expected": "Only Sauce Labs Bike Light is listed"
+      },
+      {
+        "n": 11,
+        "action": "Click \"Remove\" in the Sauce Labs Bike Light row",
+        "expected": "The cart has no product rows"
+      },
+      {
+        "n": 12,
+        "action": "Check the cart icon",
+        "expected": "The cart icon has no number badge"
+      }
+    ]
+  },
+  {
+    "id": "TC-07",
+    "title": "Product details page matches the catalogue card",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Five products: Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie.",
+    "automation": "Automated",
+    "test": "tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Read the description on the card of the product from the test data",
+        "expected": "The description is noted"
+      },
+      {
+        "n": 7,
+        "action": "Read the price on the same card",
+        "expected": "The price is noted"
+      },
+      {
+        "n": 8,
+        "action": "Click the product name",
+        "expected": "The details page inventory-item.html?id= is opened"
+      },
+      {
+        "n": 9,
+        "action": "Check the product name on the details page",
+        "expected": "The name equals the product from the test data"
+      },
+      {
+        "n": 10,
+        "action": "Check the description on the details page",
+        "expected": "The description equals the one from step 6"
+      },
+      {
+        "n": 11,
+        "action": "Check the price on the details page",
+        "expected": "The price equals the one from step 7"
+      }
+    ]
+  },
+  {
+    "id": "TC-08",
+    "title": "Add to cart button toggles on the product details page",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Five products: Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie.",
+    "automation": "Automated",
+    "test": "tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click the name of the product from the test data",
+        "expected": "The product details page is opened"
+      },
+      {
+        "n": 7,
+        "action": "Check the button under the price",
+        "expected": "The \"Add to cart\" button is shown"
+      },
+      {
+        "n": 8,
+        "action": "Click \"Add to cart\"",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 9,
+        "action": "Check the button under the price",
+        "expected": "The \"Remove\" button is shown"
+      },
+      {
+        "n": 10,
+        "action": "Click \"Remove\"",
+        "expected": "The cart badge disappears"
+      },
+      {
+        "n": 11,
+        "action": "Check the button under the price",
+        "expected": "The \"Add to cart\" button is shown again"
+      }
+    ]
+  },
+  {
+    "id": "TC-09",
+    "title": "Back to products button returns to the catalogue",
+    "priority": "Medium",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Five products: Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie.",
+    "automation": "Automated",
+    "test": "tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click the name of the product from the test data",
+        "expected": "The product details page is opened"
+      },
+      {
+        "n": 7,
+        "action": "Check the address bar",
+        "expected": "The URL contains inventory-item.html?id="
+      },
+      {
+        "n": 8,
+        "action": "Check the header",
+        "expected": "The \"Back to products\" button is shown"
+      },
+      {
+        "n": 9,
+        "action": "Click \"Back to products\"",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 10,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 11,
+        "action": "Check the product list",
+        "expected": "The product from the test data is listed"
+      }
+    ]
+  },
+  {
+    "id": "TC-10",
+    "title": "User buys several products in one order",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Backpack, Bike Light, Bolt T-Shirt; random first name, last name and postal code.",
+    "automation": "Automated",
+    "test": "tests/ui/test_checkout.py::test_buy_several_items",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bike Light card",
+        "expected": "The cart badge shows 2"
+      },
+      {
+        "n": 8,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bolt T-Shirt card",
+        "expected": "The cart badge shows 3"
+      },
+      {
+        "n": 9,
+        "action": "Click the cart icon",
+        "expected": "The three products are listed in the order they were added"
+      },
+      {
+        "n": 10,
+        "action": "Click \"Checkout\"",
+        "expected": "The shipping form /checkout-step-one.html is shown"
+      },
+      {
+        "n": 11,
+        "action": "Fill in First Name, Last Name and Postal Code",
+        "expected": "The fields show the entered values"
+      },
+      {
+        "n": 12,
+        "action": "Click \"Continue\"",
+        "expected": "The overview /checkout-step-two.html lists the three products"
+      },
+      {
+        "n": 13,
+        "action": "Click \"Finish\"",
+        "expected": "The message \"Thank you for your order!\" is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC-11",
+    "title": "Order total equals item total plus tax",
+    "priority": "Medium",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Backpack, Bike Light; random first name, last name and postal code.",
+    "automation": "Automated",
+    "test": "tests/ui/test_checkout.py::test_order_total_arithmetic",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bike Light card",
+        "expected": "The cart badge shows 2"
+      },
+      {
+        "n": 8,
+        "action": "Click the cart icon",
+        "expected": "The two products are listed"
+      },
+      {
+        "n": 9,
+        "action": "Click \"Checkout\"",
+        "expected": "The shipping form is shown"
+      },
+      {
+        "n": 10,
+        "action": "Fill in First Name, Last Name and Postal Code",
+        "expected": "The fields show the entered values"
+      },
+      {
+        "n": 11,
+        "action": "Click \"Continue\"",
+        "expected": "The overview lists the two products"
+      },
+      {
+        "n": 12,
+        "action": "Read the item prices and the Item total",
+        "expected": "Item total equals the sum of the item prices"
+      },
+      {
+        "n": 13,
+        "action": "Read the Tax and the Total",
+        "expected": "Total equals Item total plus Tax"
+      }
+    ]
+  },
+  {
+    "id": "TC-12",
+    "title": "Shipping form requires every field",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Three variants: empty First Name, empty Last Name, empty Postal Code.",
+    "automation": "Automated",
+    "test": "tests/ui/test_checkout.py::test_checkout_form_validation",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click the cart icon",
+        "expected": "Sauce Labs Backpack is listed"
+      },
+      {
+        "n": 8,
+        "action": "Click \"Checkout\"",
+        "expected": "The shipping form /checkout-step-one.html is shown"
+      },
+      {
+        "n": 9,
+        "action": "Fill in the fields, leaving the field from the test data empty",
+        "expected": "The other two fields are filled"
+      },
+      {
+        "n": 10,
+        "action": "Click \"Continue\"",
+        "expected": "The error \"Error: <field> is required\" for the empty field is shown"
+      },
+      {
+        "n": 11,
+        "action": "Check the address bar",
+        "expected": "The browser stays on /checkout-step-one.html"
+      }
+    ]
+  },
+  {
+    "id": "TC-13",
+    "title": "User buys one product from login to confirmation",
+    "priority": "High",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Sauce Labs Backpack; random first name, last name and postal code.",
+    "automation": "Automated",
+    "test": "tests/ui/test_buying_process.py::test_buying_process",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click the cart icon",
+        "expected": "Only Sauce Labs Backpack is listed"
+      },
+      {
+        "n": 8,
+        "action": "Click \"Checkout\"",
+        "expected": "The shipping form is shown"
+      },
+      {
+        "n": 9,
+        "action": "Enter the first name",
+        "expected": "The First Name field shows the value"
+      },
+      {
+        "n": 10,
+        "action": "Enter the last name",
+        "expected": "The Last Name field shows the value"
+      },
+      {
+        "n": 11,
+        "action": "Enter the postal code",
+        "expected": "The Postal Code field shows the value"
+      },
+      {
+        "n": 12,
+        "action": "Click \"Continue\"",
+        "expected": "The overview lists Sauce Labs Backpack"
+      },
+      {
+        "n": 13,
+        "action": "Click \"Finish\"",
+        "expected": "The message \"Thank you for your order!\" is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC-14",
+    "title": "Problem user can fill in the shipping form",
+    "priority": "Low",
+    "preconditions": "A new browser session; user problem_user exists (known defect: xfail in automation).",
+    "test_data": "First name \"Taras\", last name \"Shevchenko\", postal code \"79000\".",
+    "automation": "Automated",
+    "test": "tests/ui/test_problem_user.py::test_problem_user_can_fill_shipping_form",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"problem_user\" in the Username field",
+        "expected": "The Username field shows \"problem_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click the cart icon",
+        "expected": "Sauce Labs Backpack is listed"
+      },
+      {
+        "n": 8,
+        "action": "Click \"Checkout\"",
+        "expected": "The shipping form is shown"
+      },
+      {
+        "n": 9,
+        "action": "Enter the first name from the test data",
+        "expected": "The First Name field shows the value"
+      },
+      {
+        "n": 10,
+        "action": "Enter the last name from the test data",
+        "expected": "The Last Name field shows the value"
+      },
+      {
+        "n": 11,
+        "action": "Enter the postal code from the test data",
+        "expected": "The Postal Code field shows the value"
+      },
+      {
+        "n": 12,
+        "action": "Click \"Continue\"",
+        "expected": "The overview lists Sauce Labs Backpack"
+      }
+    ]
+  },
+  {
+    "id": "TC-15",
+    "title": "Cancel on the checkout overview keeps the cart",
+    "priority": "Medium",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Sauce Labs Backpack; random first name, last name and postal code.",
+    "automation": "Not automated",
+    "test": "",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click the cart icon",
+        "expected": "Sauce Labs Backpack is listed on /cart.html"
+      },
+      {
+        "n": 8,
+        "action": "Click \"Checkout\"",
+        "expected": "The shipping form /checkout-step-one.html is shown"
+      },
+      {
+        "n": 9,
+        "action": "Fill in First Name, Last Name and Postal Code",
+        "expected": "The fields show the entered values"
+      },
+      {
+        "n": 10,
+        "action": "Click \"Continue\"",
+        "expected": "The overview /checkout-step-two.html lists Sauce Labs Backpack"
+      },
+      {
+        "n": 11,
+        "action": "Click \"Cancel\"",
+        "expected": "The browser navigates to /inventory.html with the title \"Products\""
+      },
+      {
+        "n": 12,
+        "action": "Check the cart icon",
+        "expected": "The cart badge still shows 1"
+      },
+      {
+        "n": 13,
+        "action": "Click the cart icon",
+        "expected": "Sauce Labs Backpack is still listed in the cart"
+      }
+    ]
+  },
+  {
+    "id": "TC-16",
+    "title": "Continue shopping returns from the cart to the catalogue",
+    "priority": "Low",
+    "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
+    "test_data": "Sauce Labs Backpack, Sauce Labs Bike Light.",
+    "automation": "Not automated",
+    "test": "",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Open https://www.saucedemo.com",
+        "expected": "The login page with the Username and Password fields is shown"
+      },
+      {
+        "n": 2,
+        "action": "Enter \"standard_user\" in the Username field",
+        "expected": "The Username field shows \"standard_user\""
+      },
+      {
+        "n": 3,
+        "action": "Enter \"secret_sauce\" in the Password field",
+        "expected": "The Password field shows masked characters"
+      },
+      {
+        "n": 4,
+        "action": "Click the \"Login\" button",
+        "expected": "The browser navigates to /inventory.html"
+      },
+      {
+        "n": 5,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      },
+      {
+        "n": 6,
+        "action": "Click \"Add to cart\" on the Sauce Labs Backpack card",
+        "expected": "The cart badge shows 1"
+      },
+      {
+        "n": 7,
+        "action": "Click the cart icon",
+        "expected": "Sauce Labs Backpack is listed on /cart.html"
+      },
+      {
+        "n": 8,
+        "action": "Check the buttons under the cart",
+        "expected": "The \"Continue Shopping\" button is shown"
+      },
+      {
+        "n": 9,
+        "action": "Click \"Continue Shopping\"",
+        "expected": "The browser navigates to /inventory.html with the title \"Products\""
+      },
+      {
+        "n": 10,
+        "action": "Check the cart icon",
+        "expected": "The cart badge shwos 1"
+      },
+      {
+        "n": 11,
+        "action": "Check the button on the Sauce Labs Backpack card",
+        "expected": "The button shows \"Remove\""
+      },
+      {
+        "n": 12,
+        "action": "Click \"Add to cart\" on the Sauce Labs Bike Light card",
+        "expected": "The cart badge shows 2"
+      }
+    ]
+  },
+  {
+    "id": "TC-17",
+    "title": "About link opens the Sauce Labs website",
+    "priority": "Low",
+    "preconditions": "User standard_user is logged in.",
+    "test_data": "",
+    "automation": "Not automated",
+    "test": "",
+    "steps": [
+      {
+        "n": 1,
+        "action": "Log in as standard_user",
+        "expected": "The catalogue is shown"
+      },
+      {
+        "n": 2,
+        "action": "Click the menu button in the top left corner",
+        "expected": "The side menu opens"
+      },
+      {
+        "n": 3,
+        "action": "Click the \"About\" link",
+        "expected": ""
+      },
+      {
+        "n": 4,
+        "action": "Check the address bar",
+        "expected": "The URL starts with https://saucelabs.com"
+      },
+      {
+        "n": 5,
+        "action": "Click the browser back button",
+        "expected": "The catalogue is shown again"
+      },
+      {
+        "n": 6,
+        "action": "Check the page title",
+        "expected": "The title \"Products\" is shown"
+      }
+    ]
+  }
+]
