@@ -1096,7 +1096,7 @@
       {
         "n": 10,
         "action": "Check the cart icon",
-        "expected": "The cart badge shwos 1"
+        "expected": "The cart badge shows 1"
       },
       {
         "n": 11,
