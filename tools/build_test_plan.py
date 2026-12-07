@@ -279,7 +279,7 @@ CASES = [
         "id": "TC-15", "title": "Cancel on the checkout overview keeps the cart", "priority": "Medium",
         "preconditions": LOGGED_IN,
         "test_data": "Sauce Labs Backpack; random first name, last name and postal code.",
-        "automation": "Not automated", "test": "",
+        "automation": "Automated", "test": "tests/ui/test_checkout.py::test_cancel_on_overview_keeps_cart",
         "steps": login_steps() + [
             ('Click "Add to cart" on the Sauce Labs Backpack card', "The cart badge shows 1"),
             ("Click the cart icon", "Sauce Labs Backpack is listed on /cart.html"),

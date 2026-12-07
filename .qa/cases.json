@@ -969,8 +969,8 @@
     "priority": "Medium",
     "preconditions": "A new browser session; user standard_user exists; the cart is empty.",
     "test_data": "Sauce Labs Backpack; random first name, last name and postal code.",
-    "automation": "Not automated",
-    "test": "",
+    "automation": "Automated",
+    "test": "tests/ui/test_checkout.py::test_cancel_on_overview_keeps_cart",
     "steps": [
       {
         "n": 1,
