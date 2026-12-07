@@ -18,7 +18,7 @@ for i, line in enumerate(lines):
         msg["mcp_servers"] = [s for s in msg.get("mcp_servers", []) if s.get("source") == "project"]
         msg["skills"] = [s for s in msg.get("skills", []) if s in PROJECT_SKILLS]
         msg["agents"] = [a for a in msg.get("agents", []) if a in PROJECT_AGENTS]
-        msg["slash_commands"] = [c for c in msg.get("slash_commands", []) if c in PROJECT_COMMANDS]
+        msg["slash_commands"] = [c for c in msg.get("slash_commands", []) if c in PROJECT_COMMANDS | PROJECT_SKILLS]
         msg["tools"] = [t for t in msg.get("tools", []) if not t.startswith("mcp__") or t.startswith(("mcp__playwright", "mcp__allure-ci"))]
         for key in ("plugins", "commands"):
             msg.pop(key, None)
