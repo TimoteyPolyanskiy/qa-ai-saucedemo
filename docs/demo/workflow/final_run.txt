@@ -1,0 +1,111 @@
+$ uv run pytest
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- /home/tim/uni/sem_1/software_testing/projects/project3/qa-ai-project/.venv/bin/python
+cachedir: reports/.pytest_cache
+rootdir: /home/tim/uni/sem_1/software_testing/projects/project3/qa-ai-project
+configfile: pytest.ini
+testpaths: tests/ui, tests/api
+plugins: allure-pytest-2.16.2, platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 44 items
+
+tests/ui/test_buying_process.py::test_buying_process PASSED              [  2%]
+tests/ui/test_cart.py::test_cart_badge_count PASSED                      [  4%]
+tests/ui/test_cart.py::test_remove_items_from_cart PASSED                [  6%]
+tests/ui/test_checkout.py::test_buy_several_items PASSED                 [  9%]
+tests/ui/test_checkout.py::test_order_total_arithmetic PASSED            [ 11%]
+tests/ui/test_checkout.py::test_cancel_on_overview_keeps_cart PASSED     [ 13%]
+tests/ui/test_checkout.py::test_checkout_form_validation[first_name-Error: First Name is required] PASSED [ 15%]
+tests/ui/test_checkout.py::test_checkout_form_validation[last_name-Error: Last Name is required] PASSED [ 18%]
+tests/ui/test_checkout.py::test_checkout_form_validation[postal_code-Error: Postal Code is required] PASSED [ 20%]
+tests/ui/test_login.py::test_login_rejected[locked_out_user] PASSED      [ 22%]
+tests/ui/test_login.py::test_login_rejected[wrong_password] PASSED       [ 25%]
+tests/ui/test_login.py::test_login_rejected[unknown_user] PASSED         [ 27%]
+tests/ui/test_login.py::test_login_rejected[username_uppercase] PASSED   [ 29%]
+tests/ui/test_login.py::test_login_rejected[empty_username] PASSED       [ 31%]
+tests/ui/test_login.py::test_login_rejected[both_empty] PASSED           [ 34%]
+tests/ui/test_login.py::test_login_rejected[empty_password] PASSED       [ 36%]
+tests/ui/test_login.py::test_logout PASSED                               [ 38%]
+tests/ui/test_problem_user.py::test_problem_user_can_fill_shipping_form XFAIL [ 40%]
+tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[backpack] PASSED [ 43%]
+tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[bike_light] PASSED [ 45%]
+tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[bolt_tshirt] PASSED [ 47%]
+tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[fleece_jacket] PASSED [ 50%]
+tests/ui/test_product_details.py::TestProductDetails::test_details_match_catalogue_card[onesie] PASSED [ 52%]
+tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[backpack] PASSED [ 54%]
+tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[bike_light] PASSED [ 56%]
+tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[bolt_tshirt] PASSED [ 59%]
+tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[fleece_jacket] PASSED [ 61%]
+tests/ui/test_product_details.py::TestProductDetails::test_add_and_remove_on_details_page[onesie] PASSED [ 63%]
+tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[backpack] PASSED [ 65%]
+tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[bike_light] PASSED [ 68%]
+tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[bolt_tshirt] PASSED [ 70%]
+tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[fleece_jacket] PASSED [ 72%]
+tests/ui/test_product_details.py::TestProductDetails::test_back_to_products_returns_to_catalogue[onesie] PASSED [ 75%]
+tests/ui/test_sorting.py::test_sorting[name_a_z] PASSED                  [ 77%]
+tests/ui/test_sorting.py::test_sorting[name_z_a] PASSED                  [ 79%]
+tests/ui/test_sorting.py::test_sorting[price_low_high] PASSED            [ 81%]
+tests/ui/test_sorting.py::test_sorting[price_high_low] PASSED            [ 84%]
+tests/api/test_users_api.py::test_get_users_page PASSED                  [ 86%]
+tests/api/test_users_api.py::test_create_user PASSED                     [ 88%]
+tests/api/test_users_api.py::test_update_user[PUT] PASSED                [ 90%]
+tests/api/test_users_api.py::test_update_user[PATCH] PASSED              [ 93%]
+tests/api/test_users_api.py::test_delete_user PASSED                     [ 95%]
+tests/api/test_users_api.py::test_user_not_found[13] PASSED              [ 97%]
+tests/api/test_users_api.py::test_user_not_found[2300] PASSED            [100%]
+
+======================== 43 passed, 1 xfailed in 59.50s ========================
+pytest exit code: 0
+
+$ uv run behave
+USING RUNNER: behave.runner:Runner
+Feature: Login to Swag Labs # tests/bdd/login.feature:2
+  As a shop customer
+  I want to log in with my account
+  So that I can see the product catalogueFeature: Login to Swag Labs # tests/bdd/login.feature:2
+  As a shop customer
+  I want to log in with my account
+  So that I can see the product catalogue
+  Feature: Login to Swag Labs  # tests/bdd/login.feature:2
+
+  Feature: Login to Swag Labs  # tests/bdd/login.feature:2
+
+  Scenario: Standard user logs in successfully                    # tests/bdd/login.feature:10
+    Given the login page is open                                  # tests/bdd/steps/login_steps.py:7
+
+  Scenario: Standard user logs in successfully                    # tests/bdd/login.feature:10
+    Given the login page is open                                  # tests/bdd/steps/login_steps.py:7
+    When I log in as "standard_user" with password "secret_sauce" # tests/bdd/steps/login_steps.py:12
+    When I log in as "standard_user" with password "secret_sauce" # tests/bdd/steps/login_steps.py:12
+    Then the products catalogue is shown                          # tests/bdd/steps/login_steps.py:17
+    Then the products catalogue is shown                          # tests/bdd/steps/login_steps.py:17
+
+  Scenario Outline: Login is rejected with an error message -- @1.1            # tests/bdd/login.feature:21
+    Given the login page is open                                               # tests/bdd/steps/login_steps.py:7
+
+  Scenario Outline: Login is rejected with an error message -- @1.1            # tests/bdd/login.feature:21
+    Given the login page is open                                               # tests/bdd/steps/login_steps.py:7
+    When I log in as "locked_out_user" with password "secret_sauce"            # tests/bdd/steps/login_steps.py:12
+    When I log in as "locked_out_user" with password "secret_sauce"            # tests/bdd/steps/login_steps.py:12
+    Then I see the error "Epic sadface: Sorry, this user has been locked out." # tests/bdd/steps/login_steps.py:22
+    Then I see the error "Epic sadface: Sorry, this user has been locked out." # tests/bdd/steps/login_steps.py:22
+    And I stay on the login page                                               # tests/bdd/steps/login_steps.py:27
+    And I stay on the login page                                               # tests/bdd/steps/login_steps.py:27
+
+  Scenario Outline: Login is rejected with an error message -- @1.2                                  # tests/bdd/login.feature:22
+    Given the login page is open                                                                     # tests/bdd/steps/login_steps.py:7
+
+  Scenario Outline: Login is rejected with an error message -- @1.2                                  # tests/bdd/login.feature:22
+    Given the login page is open                                                                     # tests/bdd/steps/login_steps.py:7
+    When I log in as "standard_user" with password "wrong_pass"                                      # tests/bdd/steps/login_steps.py:12
+    When I log in as "standard_user" with password "wrong_pass"                                      # tests/bdd/steps/login_steps.py:12
+    Then I see the error "Epic sadface: Username and password do not match any user in this service" # tests/bdd/steps/login_steps.py:22
+    Then I see the error "Epic sadface: Username and password do not match any user in this service" # tests/bdd/steps/login_steps.py:22
+    And I stay on the login page                                                                     # tests/bdd/steps/login_steps.py:27
+    And I stay on the login page                                                                     # tests/bdd/steps/login_steps.py:27
+
+
+1 feature passed, 0 failed, 0 skipped
+3 scenarios passed, 0 failed, 0 skipped
+11 steps passed, 0 failed, 0 skipped
+Took 0min 1.509s
+behave exit code: 0

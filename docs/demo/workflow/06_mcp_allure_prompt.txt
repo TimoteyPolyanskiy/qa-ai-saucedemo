@@ -1,0 +1,1 @@
+Use the allure-ci MCP server (do not run pytest yourself and do not call run_tests): get allure_summary and failed_tests for the last run in reports/allure-results, check with test_result that the TC-15 test test_cancel_on_overview_keeps_cart passed and list its steps, and call jenkins_last_build for job saucedemo-autotests. Give a short status report of the last run.

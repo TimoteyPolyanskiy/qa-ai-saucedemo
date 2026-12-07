@@ -1,0 +1,61 @@
+$ uv run --quiet python mcp_servers/allure_ci_server.py
+server: allure-ci | protocol: 2025-11-25
+tools: ['run_tests', 'allure_summary', 'failed_tests', 'test_result', 'jenkins_last_build']
+
+>>> tools/call run_tests {"target": "tests/ui/test_cart.py"}
+{
+  "command": "pytest -q --alluredir reports/allure-results tests/ui/test_cart.py",
+  "exit_code": 0,
+  "summary": "============================== 2 passed in 2.50s ==============================="
+}
+
+>>> tools/call allure_summary {}
+{
+  "results_dir": "reports/allure-results",
+  "total": 47,
+  "passed": 46,
+  "failed": 0,
+  "broken": 0,
+  "skipped": 1,
+  "unknown": 0,
+  "pass_rate_percent": 97.9,
+  "note": "allure-pytest reports xfail tests (known defects) as skipped"
+}
+
+>>> tools/call failed_tests {}
+{
+  "count": 0,
+  "tests": []
+}
+
+>>> tools/call test_result {"name": "test_cart_badge_count"}
+{
+  "name": "Cart badge shows the number of products in the cart",
+  "status": "passed",
+  "labels": {
+    "severity": "normal",
+    "feature": "Cart",
+    "story": "Cart badge"
+  },
+  "duration_ms": 728,
+  "steps": [
+    "passed: Open the login page",
+    "passed: Log in as 'standard_user'",
+    "passed: Check that the product catalogue is open",
+    "passed: Add 'Sauce Labs Backpack' to the cart",
+    "passed: Get the cart badge count",
+    "passed: Add 'Sauce Labs Bike Light' to the cart",
+    "passed: Get the cart badge count",
+    "passed: Add 'Sauce Labs Bolt T-Shirt' to the cart",
+    "passed: Get the cart badge count",
+    "passed: Remove 'Sauce Labs Bike Light' from the cart on the catalogue page",
+    "passed: Get the cart badge count"
+  ],
+  "message": ""
+}
+
+>>> tools/call jenkins_last_build {"job": "saucedemo-autotests"}
+{
+  "configured": false,
+  "message": "Jenkins is not configured: set JENKINS_URL, JENKINS_USER and JENKINS_TOKEN in .env (see .env.example). No call was made."
+}

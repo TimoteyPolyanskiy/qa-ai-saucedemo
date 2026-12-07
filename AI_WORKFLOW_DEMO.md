@@ -1,5 +1,249 @@
 # AI Workflow Demo — доказ роботи ШІ-системи
 
+## 0. Workflow: get → analyze → automate (ревізія 2, 07.12.2026)
+
+Реалізовано процес, описаний на лекції 04.12: тест-план у Doc-файлі → `/get-case` (кеш або повторне
+витягнення) → `/analyze-case` (пре-хук + рев'ю з вердиктом) → `/automate-case` (на вході рев'ю, пост-хук
+стандартів, headless-прогін) → Allure → MCP-сервер `allure-ci`. Головний файл інструкцій — [`AGENTS.md`](AGENTS.md).
+
+Шість headless-викликів Claude Code (Sonnet, Claude Code 2.1.337, Chromium 158) зроблено скриптом
+[`docs/demo/workflow/run_claude.sh`](docs/demo/workflow/run_claude.sh). Для кожного збережено
+`<NN>_<name>_prompt.txt`, `_stream.jsonl` (усі події, включно з хуками) і `.md` (стенограма).
+
+| # | Виклик | Що показує | Результат | Вартість |
+|---|---|---|---|---|
+| 1 | `/get-case TC-16` | кеш тест-плану | `source: cache` | $0.12 |
+| 2 | `/get-case TC-16` після виправлення описки в плані | повторне витягнення | `source: test plan (re-extracted)`, `changed ['TC-16']` | $0.12 |
+| 3 | `/analyze-case TC-17` | пре-хук на неповному кейсі | 3 прогалини, `Verdict: NEEDS_WORK` + виправлена таблиця кроків | $0.23 |
+| 4 | `/analyze-case TC-15` | рев'ю повного кейсу | `Verdict: READY_FOR_AUTOMATION` + мапінг на Page Objects | $0.26 |
+| 5 | `/automate-case TC-15` | автоматизація за рев'ю, пост-хук | 1 блокування пост-хуком → виправлено → `1 passed`, TC-15 → Automated | $0.29 |
+| 6 | запит до MCP `allure-ci` | MCP-інтеграція з Allure/Jenkins | 47 тестів, 0 failed; Jenkins «not configured» | $0.13 |
+
+Виклик `00_name_conflict` (до виклику 1, модель не запускалась, $0) зафіксував реальну проблему:
+скіл і команда з однаковою назвою конфліктують. Тому `/get-case`, `/analyze-case`, `/automate-case` — це
+самі скіли (`argument-hint`, `$ARGUMENTS`); окремі файли `.claude/commands/*-case.md` прибрано (див. `CLAUDE.md`).
+
+### 0.1 Тест-план у Doc-файлі і сховище кейсів
+
+[`docs/test_plan.docx`](docs/test_plan.docx) — план за IEEE 829 (ідентифікатор, scope, items, approach,
+environment, entry/exit criteria) і 17 кейсів TC-01…TC-17. Кожен кейс має пріоритет, передумови, тестові
+дані, статус автоматизації і ≥10 кроків з очікуваним результатом (окрім навмисно неповного TC-17).
+Вміст генерує [`tools/build_test_plan.py`](tools/build_test_plan.py) (детерміновано: однаковий вміст дає
+однаковий SHA-256). Розбирає .docx [`tools/qa_cases.py`](tools/qa_cases.py); кеш — [`.qa/cases.json`](.qa/cases.json)
+і [`.qa/test_plan.sha256`](.qa/test_plan.sha256).
+
+Стан після демо: 17 кейсів, 15 Automated (14 з проєкту 2 і ревізії 1, плюс TC-15 з виклику 5), 2 Not automated
+(TC-16 повний, TC-17 навмисно неповний).
+
+### 0.2 `/get-case`: кеш і повторне витягнення (виклики 1–2)
+
+Виклик 1 ([`01_get_case_cache.md`](docs/demo/workflow/01_get_case_cache.md)): план не змінювався.
+
+```text
+**Hook** `UserPromptSubmit` -> exit 0 (success)
+**Tool call** `Bash`: `{"command": "uv run python tools/qa_cases.py get TC-16", ...}`
+test plan: docs/test_plan.docx (sha256 626215cd890c...)
+source: cache
+...
+| 10 | Check the cart icon | The cart badge shwos 1 |
+```
+
+Агент сам помітив описку («shwos»). Її виправлено в `tools/build_test_plan.py`, .docx перезібрано
+(коміт «Fix typo in TC-16 step 10 of the test plan»). Виклик 2
+([`02_get_case_reextract.md`](docs/demo/workflow/02_get_case_reextract.md)):
+
+```text
+test plan: docs/test_plan.docx (sha256 0553354b99a5...)
+source: test plan (re-extracted)
+changes: added [], changed ['TC-16'], removed []
+...
+| 10 | Check the cart icon | The cart badge shows 1 |
+```
+
+### 0.3 Пре-хук і `/analyze-case` на неповному кейсі (виклик 3)
+
+Пре-хук [`check_test_plan.py`](.claude/hooks/check_test_plan.py) спрацював на `UserPromptSubmit` до того,
+як модель почала роботу ([`03_analyze_incomplete.md`](docs/demo/workflow/03_analyze_incomplete.md)):
+
+```text
+**Hook** `UserPromptSubmit` -> exit 0 (success)
+{"systemMessage": "pre-hook: TC-17 is INCOMPLETE (3 gaps) - propose plan fixes", "hookSpecificOutput":
+ {"hookEventName": "UserPromptSubmit", "additionalContext": "PRE-HOOK check_test_plan.py: TC-17 'About link
+ opens the Sauce Labs website' is INCOMPLETE in docs/test_plan.docx. Gaps: only 6 steps, at least 10 atomic
+ steps are required; step 1 is not atomic ('Log in as standard_user'): ...; step 3 has no expected result.
+ ... Suggested completion: add at least 4 atomic steps ... || replace the combined login step with the 5
+ standard login steps ... || write a concrete, observable expected result for step 3. ..."}}
+```
+
+Рев'ю [`.qa/reviews/TC-17.md`](.qa/reviews/TC-17.md), уривок:
+
+```text
+| TC3 >= 10 atomic steps | FAIL | 6 steps; step 1 "Log in as standard_user" is not atomic |
+| TC4 Expected result per step | FAIL | Step 3 has none |
+| TC10 Real UI elements/messages | NOT VERIFIED | The "About" link and its URL are not in `pages/`; verify on the live page |
+## Proposed fix for the test plan
+| 6 | Click the menu button in the top left corner | The side menu opens |
+| 7 | Check the side menu links | The "About" link is shown |
+| 8 | Click the "About" link | The browser leaves the catalogue in the same tab |
+| 9 | Check the address bar | The URL starts with https://saucelabs.com |
+...
+Verdict: NEEDS_WORK
+```
+
+Агент запропонував 11 кроків і готовий запис `CASES` для плану, але сам план не змінював. Пропозицію не
+застосовано навмисно: TC-17 лишається прикладом для пре-хука.
+
+### 0.4 `/analyze-case` на повному кейсі (виклик 4)
+
+```text
+**Hook** `UserPromptSubmit` -> exit 0 (success)
+{"systemMessage": "pre-hook: TC-15 is complete (13 steps, 0 gaps)", ...}
+```
+
+[`.qa/reviews/TC-15.md`](.qa/reviews/TC-15.md): усі правила TC1–TC11 PASS, кожен крок зіставлено з методом
+Page Object, бракує лише `CheckoutPage.click_cancel` (агент позначив id `cancel` як «verify on the live page»).
+
+```text
+| 11 | Click "Cancel" | `CheckoutPage.click_cancel` to add; then `InventoryPage.is_opened` | **Missing** |
+Steps 1-10 are covered by `open_checkout_overview(driver, [BACKPACK])`.
+Verdict: READY_FOR_AUTOMATION
+```
+
+### 0.5 `/automate-case` і пост-хук (виклик 5)
+
+Пре-хук пропустив виклик, бо рев'ю має READY_FOR_AUTOMATION. Агент читав рев'ю як вхід, додав
+`CANCEL_BUTTON` і `click_cancel()` у `pages/checkout_page.py` і написав тест. Пост-хук
+[`check_standards.py`](.claude/hooks/check_standards.py) заблокував одну проміжну правку
+([`05_automate.md`](docs/demo/workflow/05_automate.md)):
+
+```text
+**Hook** `PostToolUse:Edit` -> exit 2 (error)
+POST-HOOK check_standards.py: tests/ui/test_checkout.py violates .claude/rules/code-standards.md. Fix every item, then continue:
+- S1 ruff: tests/ui/test_checkout.py:4:29: F401 [*] `pages.cart_page.CartPage` imported but unused
+- S1 ruff: tests/ui/test_checkout.py:5:34: F401 [*] `pages.inventory_page.InventoryPage` imported but unused
+...
+**Hook** `PostToolUse:Edit` -> exit 0 (success)
+check_standards.py: tests/ui/test_checkout.py meets code-standards.md (S1-S7)
+...
+tests/ui/test_checkout.py .                                              [100%]
+============================== 1 passed in 1.88s ===============================
+...
+source: test plan (re-extracted)
+changes: added [], changed ['TC-15'], removed []
+cases: 17 (15 automated, 2 not automated)
+...
+**Hook** `Stop` -> exit 0 (success)
+run_affected_tests: pytest tests/ui/test_checkout.py
+============================== 6 passed in 8.97s ===============================
+```
+
+Створений тест (`tests/ui/test_checkout.py::test_cancel_on_overview_keeps_cart`):
+
+```python
+@allure.feature("Checkout")
+@allure.story("Order overview")
+@allure.title("Cancel on the order overview keeps the cart")
+@allure.severity(allure.severity_level.NORMAL)
+def test_cancel_on_overview_keeps_cart(driver):
+    """TC-15: Cancel on the checkout overview keeps the cart."""
+    checkout = open_checkout_overview(driver, [BACKPACK])
+    checkout.click_cancel()
+
+    inventory = InventoryPage(driver)
+    assert inventory.is_opened()
+    assert inventory.get_cart_count() == 1
+    inventory.open_cart()
+    assert CartPage(driver).get_item_names() == [BACKPACK]
+```
+
+### 0.6 Контрольні тригери пре- і пост-хука
+
+[`docs/demo/workflow/hooks_workflow_demo.sh`](docs/demo/workflow/hooks_workflow_demo.sh) подає в хуки JSON у
+форматі Claude Code; вивід — [`hooks_workflow_demo.txt`](docs/demo/workflow/hooks_workflow_demo.txt).
+
+| Хук | Ситуація | Exit |
+|---|---|---|
+| пре `check_test_plan.py` | `/analyze-case TC-99`: кейсу немає в плані → пропозиція написати його | **2** |
+| пре `check_test_plan.py` | `/automate-case TC-17`: кейс неповний | **2** |
+| пре `check_test_plan.py` | `/automate-case TC-16`: немає READY-рев'ю | **2** |
+| пре `check_test_plan.py` | PreToolUse: агент запускає `qa_cases.py validate TC-17` → прогалини додано в контекст | 0 |
+| пост `check_standards.py` | тест з `time.sleep`, `By.ID` у тесті, кирилицею, без Allure-міток і TC-id, з дублюванням | **2** |
+| пост `check_standards.py` | той самий тест після рефакторингу (через `open_product_details`) | 0 |
+
+```text
+- S2 tests/ui/test_demo_standards.py:17: time.sleep is forbidden in UI code -> use WebDriverWait ...
+- tests/ui/test_demo_standards.py:11: S4 Cyrillic text - code, Allure titles and steps are English only: @allure.title("Перевірка кнопки")
+- tests/ui/test_demo_standards.py:12: S5 test_add_button misses Allure metadata ['allure.feature', 'allure.severity', 'allure.story']
+- tests/ui/test_demo_standards.py:12: S6 test_add_button has no docstring naming its test case (first docstring line like: TC-NN: <case title>.)
+- tests/ui/test_demo_standards.py: S7 duplicated block in ['test_add_button', 'test_remove_button'] -> extract a helper ...
+- tests/ui/test_demo_standards.py:18: S3 locator/find_element in a test -> move it to a Page Object in pages/: assert driver.find_element(By.ID, "add-to-cart").is_displayed()
+--- exit code: 2
+```
+
+Той самий `check_standards.py` спершу знайшов порушення і в наявному коді (немає TC-id у docstring,
+дубль у `test_product_details.py`, українські Allure-тексти). Код виправлено: Allure-тексти англійською,
+docstring `TC-NN` у кожному UI-тесті, спільні кроки винесено в `tests/ui/flows.py`.
+
+### 0.7 MCP-сервер `allure-ci` (виклик 6 і клієнтський handshake)
+
+Власний сервер [`mcp_servers/allure_ci_server.py`](mcp_servers/allure_ci_server.py) (офіційний MCP SDK, stdio)
+підключено в [`.mcp.json`](.mcp.json). У сесії Claude він мав статус
+`{"name": "allure-ci", "status": "connected", "source": "project"}`
+([`06_mcp_allure.md`](docs/demo/workflow/06_mcp_allure.md)):
+
+```text
+**Tool call** `mcp__allure-ci__allure_summary`: `{}`
+**Tool call** `mcp__allure-ci__failed_tests`: `{}`
+**Tool call** `mcp__allure-ci__test_result`: `{"name": "test_cancel_on_overview_keeps_cart"}`
+**Tool call** `mcp__allure-ci__jenkins_last_build`: `{"job": "saucedemo-autotests"}`
+...
+| 47 | 46 | 0 | 0 | 1 | 97.9 % |
+**Passed**, тривалість 2.0 с. ... Усі 16 кроків passed
+**Статус збірки невідомий.** Jenkins не налаштований, тому запит до нього не надсилався.
+```
+
+Окремий клієнтський handshake ([`docs/demo/mcp_allure_probe.py`](docs/demo/mcp_allure_probe.py) →
+[`mcp_allure_probe.txt`](docs/demo/mcp_allure_probe.txt)):
+
+```text
+server: allure-ci | protocol: 2025-11-25
+tools: ['run_tests', 'allure_summary', 'failed_tests', 'test_result', 'jenkins_last_build']
+>>> tools/call run_tests {"target": "tests/ui/test_cart.py"}
+  "summary": "============================== 2 passed in 2.50s ==============================="
+>>> tools/call allure_summary {}
+  "total": 47, "passed": 46, "failed": 0, "broken": 0, "skipped": 1, ...
+```
+
+### 0.8 Підсумковий прогін ревізії 2
+
+[`docs/demo/workflow/final_run.txt`](docs/demo/workflow/final_run.txt), headless:
+
+```text
+$ uv run pytest
+======================== 43 passed, 1 xfailed in 59.50s ========================
+$ uv run behave
+1 feature passed, 0 failed, 0 skipped
+3 scenarios passed, 0 failed, 0 skipped
+11 steps passed, 0 failed, 0 skipped
+```
+
+Allure: 47 тест-кейсів, 46 passed + 1 skipped (xfail відомого дефекту `problem_user`), 0 failed — скриншот
+[`docs/demo/allure_overview.png`](docs/demo/allure_overview.png) (розділ 5).
+
+### 0.9 Обмеження ревізії 2
+
+- Playwright MCP у демо-сесіях був вимкнений локально (`.claude/settings.local.json`). Тому локатор `cancel` агент
+  підтвердив прогоном тесту на живому сайті. До цього той самий id було перевірено окремим Selenium-скриптом.
+- Jenkins локально не запущено: `jenkins_last_build` чесно повертає «not configured», запиту немає.
+- Перевірка описок словникова (`pyspellchecker` + `tools/qa_vocabulary.txt`), а «одна поведінка на кейс» —
+  лише попередження за словом «and» у назві.
+- Пре-хук зареєстровано на двох подіях. Фактично в усіх викликах спрацював `UserPromptSubmit`; запасний
+  PreToolUse перевірено контрольним тригером.
+
+---
+
+# Ревізія 1 (02.12.2026): вимоги 2.1–2.6
+
 Усе нижче — **реальні** запуски 02.12.2026 на Linux (Python 3.13, Chromium 155, Claude Code 2.1.334).
 Повні сирі виводи лежать у [`docs/demo/`](docs/demo/); тут наведено цитати.
 
@@ -270,6 +514,8 @@ $ uv run behave
 
 Allure (pytest + behave в одному звіті): 46 тест-кейсів, 45 passed + 1 skipped (це xfail відомого дефекту), 0 failed.
 
+Скриншот нижче оновлено в ревізії 2 (07.12): 47 тест-кейсів (+TC-15), назви англійською.
+
 ![Allure overview](docs/demo/allure_overview.png)
 
 ## 6. CI (GitHub Actions) і нестабільний згенерований тест
@@ -301,7 +547,7 @@ https://github.com/TimoteyPolyanskiy/qa-ai-saucedemo/actions/runs/46811082772
 
 ## Обмеження (чесно)
 
-- Через ліміт у 4 виклики `/review-qa` окремою командою не запускався. Рев'ю зроблено субагентом
+- (Ревізія 1) Через ліміт у 4 виклики `/review-qa` окремою командою не запускався. Рев'ю зроблено субагентом
   `qa-reviewer` у виклику 4 (саме йому делегує `/review-qa`). Зауваження рев'юера до
   `test_product_details.py` (#1 еталонні дані, #3 `pytest.param`, негативні сценарії) не виправлено: це беклог.
 - Робочу теку не позначено як довірену, тому headless-сесії ігнорували `permissions.allow` з
