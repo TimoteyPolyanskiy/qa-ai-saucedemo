@@ -301,7 +301,7 @@ CASES = [
             ("Click the cart icon", "Sauce Labs Backpack is listed on /cart.html"),
             ("Check the buttons under the cart", 'The "Continue Shopping" button is shown'),
             ('Click "Continue Shopping"', 'The browser navigates to /inventory.html with the title "Products"'),
-            ("Check the cart icon", "The cart badge shwos 1"),
+            ("Check the cart icon", "The cart badge shows 1"),
             ("Check the button on the Sauce Labs Backpack card", 'The button shows "Remove"'),
             ('Click "Add to cart" on the Sauce Labs Bike Light card', "The cart badge shows 2"),
         ],
