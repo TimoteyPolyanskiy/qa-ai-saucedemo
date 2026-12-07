@@ -2,10 +2,12 @@
 
 # Claude Code notes
 
-- Workflow commands: `/get-case [TC-NN]`, `/analyze-case TC-NN`, `/automate-case TC-NN`
-  (`.claude/commands/`), each backed by a skill of the same name in `.claude/skills/` (model-invoked,
-  `user-invocable: false`, so the slash command is the entry point). Other commands: `/gen-test`,
-  `/review-qa`, `/analyze-fail`.
+- Workflow commands `/get-case [TC-NN]`, `/analyze-case TC-NN`, `/automate-case TC-NN` are the skills in
+  `.claude/skills/<name>/SKILL.md` (`argument-hint`, `$ARGUMENTS`, `allowed-tools`); the model can also call
+  them with the Skill tool. Claude Code merged custom commands into skills: a `.claude/commands/<name>.md`
+  with the same name is shadowed by the skill (verified, see `docs/demo/workflow/00_name_conflict.md`), so
+  there is one file per workflow step. Other commands (`.claude/commands/`): `/gen-test`, `/review-qa`,
+  `/analyze-fail`.
 - Hooks are wired in `.claude/settings.json`. The pre-hook is registered on `UserPromptSubmit` and on
   `PreToolUse` (Bash|Skill); whichever fires first handles the case (markers in `reports/.pre_hook/`).
 - Subagents in `.claude/agents/`: `qa-reviewer` (Read/Grep/Glob only), `test-writer` (Read/Write/Edit/Bash).

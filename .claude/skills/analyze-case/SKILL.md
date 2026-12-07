@@ -1,9 +1,12 @@
 ---
 name: analyze-case
 description: Review one test case from docs/test_plan.docx against .claude/rules/test-cases.md and the existing Page Objects, write .qa/reviews/TC-NN.md with a checklist and the verdict READY_FOR_AUTOMATION or NEEDS_WORK (with concrete fixes for the plan). Use for /analyze-case, "review test case", "is TC-NN ready for automation", step 2 of get -> analyze -> automate.
-user-invocable: false
+argument-hint: "<TC-NN>"
+allowed-tools: Read, Grep, Glob, Write, Bash(uv run python tools/qa_cases.py:*)
 ---
 # Skill: analyze-case (step 2 of get -> analyze -> automate)
+
+Case to analyze: **$ARGUMENTS**. The pre-hook `check_test_plan.py` has already validated it; its `PRE-HOOK ...` context is your input. Write no file other than `.qa/reviews/$ARGUMENTS.md`.
 
 ## When to activate
 - `/analyze-case TC-NN`, "review / analyze test case TC-NN", "can TC-NN be automated".

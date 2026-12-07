@@ -94,5 +94,6 @@ Same checks in `.pre-commit-config.yaml` and GitHub Actions.
 - `playwright` (`@playwright/mcp`): live DOM inspection of saucedemo for locators.
 
 ## Other skills, commands, agents
-Skills `test-design`, `failure-triage`, `locator-healing`; commands `/gen-test`, `/review-qa`,
+Workflow skills = slash commands `get-case`, `analyze-case`, `automate-case` (`.claude/skills/`). Skills
+`test-design`, `failure-triage`, `locator-healing`; commands `/gen-test`, `/review-qa`,
 `/analyze-fail`; subagents `qa-reviewer` (read-only) and `test-writer` (writes + runs pytest).

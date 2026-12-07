@@ -1,9 +1,12 @@
 ---
 name: get-case
 description: Get one test case (or the list of all cases) from the Doc-file test plan docs/test_plan.docx through the SHA-256 cache in .qa/. Use when the user asks for a test case by ID (TC-NN), asks what is in the test plan, or as step 1 of the get -> analyze -> automate workflow (/get-case).
-user-invocable: false
+argument-hint: "[TC-NN]   (empty = list all cases)"
+allowed-tools: Read, Bash(uv run python tools/qa_cases.py:*)
 ---
 # Skill: get-case (step 1 of get -> analyze -> automate)
+
+Requested case: **$ARGUMENTS** (empty = list all cases).
 
 ## When to activate
 - `/get-case [TC-NN]`, "show test case TC-NN", "what cases are in the test plan", "which cases are not automated".

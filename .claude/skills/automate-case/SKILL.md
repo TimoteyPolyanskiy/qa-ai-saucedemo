@@ -1,9 +1,12 @@
 ---
 name: automate-case
 description: Automate one test case from docs/test_plan.docx as a pytest + Selenium POM test, using its analyze-case review (.qa/reviews/TC-NN.md, verdict READY_FOR_AUTOMATION) as the input; run it headless until it passes and mark the case Automated in the plan. Use for /automate-case, "automate TC-NN", step 3 of get -> analyze -> automate.
-user-invocable: false
+argument-hint: "<TC-NN>"
+allowed-tools: Read, Grep, Glob, Write, Edit, Agent, Bash(uv run pytest:*), Bash(uv run ruff:*), Bash(uv run python tools/qa_cases.py:*), Bash(uv run python tools/build_test_plan.py:*)
 ---
 # Skill: automate-case (step 3 of get -> analyze -> automate)
+
+Case to automate: **$ARGUMENTS**. Input: `.qa/reviews/$ARGUMENTS.md` written by `/analyze-case $ARGUMENTS`.
 
 ## When to activate
 - `/automate-case TC-NN`, "automate test case TC-NN", "write the autotest for TC-NN".
