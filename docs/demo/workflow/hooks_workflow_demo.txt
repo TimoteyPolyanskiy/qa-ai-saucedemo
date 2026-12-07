@@ -1,0 +1,107 @@
+# 1. Pre-hook check_test_plan.py
+==================================================================
+### /analyze-case TC-99: case is missing from the plan (must block, propose to write it)
+--- hook input:
+{"session_id":"demo-1","hook_event_name":"UserPromptSubmit","prompt":"/analyze-case TC-99"}
+--- hook output:
+PRE-HOOK check_test_plan.py BLOCKED: TC-99 is not in docs/test_plan.docx (known: TC-01, TC-02, TC-03, TC-04, TC-05, TC-06, TC-07, TC-08, TC-09, TC-10, TC-11, TC-12, TC-13, TC-14, TC-15, TC-16, TC-17). Proposal: write TC-99 first - add it to CASES in tools/build_test_plan.py with a sentence-case title, priority, preconditions, test data and at least 10 atomic steps, each with an expected result; rebuild with `uv run python tools/build_test_plan.py`; then run `/get-case TC-99` and `/analyze-case TC-99`.
+--- exit code: 2
+
+==================================================================
+### /automate-case TC-17: incomplete case (must block)
+--- hook input:
+{"session_id":"demo-2","hook_event_name":"UserPromptSubmit","prompt":"/automate-case TC-17"}
+--- hook output:
+PRE-HOOK check_test_plan.py BLOCKED: TC-17 is incomplete in the test plan (only 6 steps, at least 10 atomic steps are required; step 1 is not atomic ('Log in as standard_user'): split it into open page, enter username, enter password, click Login, check catalogue; step 3 has no expected result). Fix the plan and run `/analyze-case TC-17` before automating.
+--- exit code: 2
+
+==================================================================
+### /automate-case TC-16: complete case but no READY review (must block)
+--- hook input:
+{"session_id":"demo-3","hook_event_name":"UserPromptSubmit","prompt":"/automate-case TC-16"}
+--- hook output:
+PRE-HOOK check_test_plan.py BLOCKED: no READY_FOR_AUTOMATION review for TC-16 in .qa/reviews/TC-16.md. Run `/analyze-case TC-16` first; automate-case uses its result as input.
+--- exit code: 2
+
+==================================================================
+### PreToolUse fallback: agent runs qa_cases.py validate TC-17 (inject gaps, allow)
+--- hook input:
+{"session_id":"demo-4","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"uv run python tools/qa_cases.py validate TC-17"}}
+--- hook output:
+{"systemMessage": "pre-hook: TC-17 is INCOMPLETE (3 gaps) - propose plan fixes", "hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": "PRE-HOOK check_test_plan.py: TC-17 'About link opens the Sauce Labs website' is INCOMPLETE in docs/test_plan.docx. Gaps: only 6 steps, at least 10 atomic steps are required; step 1 is not atomic ('Log in as standard_user'): split it into open page, enter username, enter password, click Login, check catalogue; step 3 has no expected result. Warnings: test data is empty. Suggested completion: add at least 4 atomic steps (one action + one expected result each) || replace the combined login step with the 5 standard login steps: Open https://www.saucedemo.com -> The login page with the Username and Password fields is shown | Enter \"standard_user\" in the Username field -> The Username field shows \"standard_user\" | Enter \"secret_sauce\" in the Password field -> The Password field shows masked characters | Click the \"Login\" button -> The browser navigates to /inventory.html | Check the page title -> The title \"Products\" is shown || write a concrete, observable expected result for step 3. You MUST give verdict NEEDS_WORK and propose the concrete missing or fixed steps (full rewritten step table) for TC-17 so the test plan can be completed."}}
+--- exit code: 0
+
+# 2. Post-hook check_standards.py
+--- file written by the 'agent' (tests/ui/test_demo_standards.py):
+     1	import time
+     2	
+     3	import allure
+     4	from selenium.webdriver.common.by import By
+     5	
+     6	from pages.product_page import ProductPage
+     7	from tests.ui.flows import login_as_standard_user
+     8	from utils.config import BACKPACK
+     9	
+    10	
+    11	@allure.title("Перевірка кнопки")
+    12	def test_add_button(driver):
+    13	    inventory = login_as_standard_user(driver)
+    14	    inventory.open_product(BACKPACK)
+    15	    details = ProductPage(driver)
+    16	    details.wait_until_opened()
+    17	    time.sleep(2)
+    18	    assert driver.find_element(By.ID, "add-to-cart").is_displayed()
+    19	
+    20	
+    21	@allure.feature("Product catalogue")
+    22	@allure.story("Product details")
+    23	@allure.title("Remove button")
+    24	@allure.severity(allure.severity_level.NORMAL)
+    25	def test_remove_button(driver):
+    26	    """TC-08: Add to cart button toggles on the product details page."""
+    27	    inventory = login_as_standard_user(driver)
+    28	    inventory.open_product(BACKPACK)
+    29	    details = ProductPage(driver)
+    30	    details.wait_until_opened()
+    31	    details.add_to_cart()
+    32	    assert details.is_remove_button_shown()
+==================================================================
+### Agent wrote a test that breaks S2-S7 (must block with a list)
+--- hook input:
+{"session_id":"demo","hook_event_name":"PostToolUse","tool_name":"Write","tool_input":{"file_path":"/home/tim/uni/sem_1/software_testing/projects/project3/qa-ai-project/tests/ui/test_demo_standards.py"},"tool_response":{"success":true}}
+--- hook output:
+POST-HOOK check_standards.py: tests/ui/test_demo_standards.py violates .claude/rules/code-standards.md. Fix every item, then continue:
+- S2 tests/ui/test_demo_standards.py:17: time.sleep is forbidden in UI code -> use WebDriverWait (BasePage.find/click/wait_for_url): time.sleep(2)
+- tests/ui/test_demo_standards.py:11: S4 Cyrillic text - code, Allure titles and steps are English only: @allure.title("Перевірка кнопки")
+- tests/ui/test_demo_standards.py:12: S5 test_add_button misses Allure metadata ['allure.feature', 'allure.severity', 'allure.story']
+- tests/ui/test_demo_standards.py:12: S6 test_add_button has no docstring naming its test case (first docstring line like: TC-NN: <case title>.)
+- tests/ui/test_demo_standards.py: S7 duplicated block in ['test_add_button', 'test_remove_button'] -> extract a helper (tests/ui/flows.py or a fixture): inventory = login_as_standard_user(driver) | inventory.open_product(BACKPACK) | details = ProductPage(driver) | details.wait_until_opened()
+- tests/ui/test_demo_standards.py:4: S3 locator/find_element in a test -> move it to a Page Object in pages/: from selenium.webdriver.common.by import By
+- tests/ui/test_demo_standards.py:18: S3 locator/find_element in a test -> move it to a Page Object in pages/: assert driver.find_element(By.ID, "add-to-cart").is_displayed()
+--- exit code: 2
+
+--- fixed file:
+     1	import allure
+     2	
+     3	from tests.ui.flows import open_product_details
+     4	from utils.config import BACKPACK
+     5	
+     6	
+     7	@allure.feature("Product catalogue")
+     8	@allure.story("Product details")
+     9	@allure.title("Add to cart button turns into Remove on the details page")
+    10	@allure.severity(allure.severity_level.NORMAL)
+    11	def test_add_button_turns_into_remove(driver):
+    12	    """TC-08: Add to cart button toggles on the product details page."""
+    13	    _, details = open_product_details(driver, BACKPACK)
+    14	    assert details.is_add_button_shown()
+    15	    details.add_to_cart()
+    16	    assert details.is_remove_button_shown()
+==================================================================
+### Same file after the fix (must pass)
+--- hook input:
+{"session_id":"demo","hook_event_name":"PostToolUse","tool_name":"Edit","tool_input":{"file_path":"/home/tim/uni/sem_1/software_testing/projects/project3/qa-ai-project/tests/ui/test_demo_standards.py"},"tool_response":{"success":true}}
+--- hook output:
+check_standards.py: tests/ui/test_demo_standards.py meets code-standards.md (S1-S7)
+--- exit code: 0
+
